@@ -1,4 +1,9 @@
 User-agent: *
+# Content Signals (contentsignals.org) : usages autorisés des contenus de outils.batup.fr.
+# ai-train = entraînement de modèles d'IA, search = index de recherche,
+# ai-input = réponses générées par une IA à partir du site (RAG, résumés).
+# Décision Jonathan du 30/11/2026 : tout autoriser (même règle que www.batup.fr).
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
 
 Sitemap: https://outils.batup.fr/sitemap.xml
