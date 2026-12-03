@@ -2,8 +2,13 @@ import { describe, expect, it, vi } from 'vitest';
 import { installConversionEvents, signupEmplacement, toolFromPath } from './conversion-events';
 
 /** Faux élément : `ancestors` = sélecteurs CSS qui matchent un parent (ou lui-même). */
-function el(tagName: string, attrs: Record<string, string> = {}, ancestors: string[] = []) {
-  const self = {
+interface FakeEl {
+  tagName: string;
+  getAttribute(n: string): string | null;
+  closest(sel: string): FakeEl | null;
+}
+function el(tagName: string, attrs: Record<string, string> = {}, ancestors: string[] = []): FakeEl {
+  const self: FakeEl = {
     tagName,
     getAttribute: (n: string) => attrs[n] ?? null,
     closest: (sel: string) => {
