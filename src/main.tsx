@@ -3,9 +3,12 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import './index.css';
 import { capturerPagePrerendue } from './lib/page-prerendue';
+import { startConversionEvents } from './lib/conversion-events';
+import { trackEvent } from './lib/analytics';
 
 const racine = document.getElementById('root')!;
 capturerPagePrerendue(racine);
+startConversionEvents(trackEvent);
 
 ReactDOM.createRoot(racine).render(
   <React.StrictMode>
