@@ -110,9 +110,13 @@ export function trackPageView(path: string): void {
   });
 }
 
-/** Événement GA4 (#18) : mêmes gardes que les vues de page (consentement, hôte batup.fr, hors embed). */
-export function trackEvent(name: string, params: Record<string, string>): void {
-  if (!initialized || typeof window === 'undefined' || !window.gtag) return;
-  if (lireConsentement() !== 'accepte') return;
+/**
+ * Événement GA4 (#18) : mêmes gardes que les vues de page (consentement, hôte batup.fr, hors embed).
+ * Renvoie true seulement si l'événement est parti.
+ */
+export function trackEvent(name: string, params: Record<string, string>): boolean {
+  if (!initialized || typeof window === 'undefined' || !window.gtag) return false;
+  if (lireConsentement() !== 'accepte') return false;
   window.gtag('event', name, params);
+  return true;
 }

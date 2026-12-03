@@ -26,8 +26,9 @@ export function GatedReveal({ toolSlug, toolLabel, resultPreview, children }: Ga
     return <>{children}</>;
   }
 
+  // data-resultat : repère du résultat affiché pour l'événement calcul_termine (lib/conversion-events).
   return (
-    <div className="space-y-3">
+    <div className="space-y-3" data-resultat>
       {children}
       {unlocked ? (
         <p className="flex items-center justify-center gap-1.5 text-xs font-medium text-emerald-600">

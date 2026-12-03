@@ -1,5 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
-import { installConversionEvents, signupEmplacement, toolFromPath } from './conversion-events';
+import { readFileSync } from 'node:fs';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { RESULT_SELECTOR, installConversionEvents, signupEmplacement, toolFromPath } from './conversion-events';
 
 /** Faux élément : `ancestors` = sélecteurs CSS qui matchent un parent (ou lui-même). */
 interface FakeEl {
@@ -19,15 +20,28 @@ function el(tagName: string, attrs: Record<string, string> = {}, ancestors: stri
   return self;
 }
 
-function setup(path = '/calculateur-taux-horaire-btp') {
-  const handlers: Record<string, ((e: { target: unknown }) => void)[]> = {};
-  const doc = { addEventListener: (t: string, fn: (e: { target: unknown }) => void) => void (handlers[t] ??= []).push(fn) };
-  const send = vi.fn();
+type Ev = { target: unknown; button?: number };
+
+/** `consent` : ce que trackEvent renverrait (false = pas encore « Accepter »). */
+function setup(path = '/calculateur-taux-horaire-btp', opts: { result?: boolean } = {}) {
+  const handlers: Record<string, ((e: Ev) => void)[]> = {};
+  const state = { result: opts.result ?? true, consent: true };
+  const doc = {
+    addEventListener: (t: string, fn: (e: Ev) => void) => void (handlers[t] ??= []).push(fn),
+    querySelector: (sel: string) => (sel === RESULT_SELECTOR && state.result ? {} : null),
+  };
+  const send = vi.fn((_name: string, _params: Record<string, string>) => state.consent);
   let current = path;
   const reset = installConversionEvents(doc, send, () => current);
-  const fire = (type: string, target: unknown) => handlers[type]?.forEach((h) => h({ target }));
-  return { send, fire, reset, go: (p: string) => void (current = p) };
+  const fire = (type: string, target: unknown, button?: number) => {
+    handlers[type]?.forEach((h) => h({ target, button }));
+    vi.runAllTimers();
+  };
+  return { send, fire, reset, state, go: (p: string) => void (current = p) };
 }
+
+beforeEach(() => vi.useFakeTimers());
+afterEach(() => vi.useRealTimers());
 
 const SIGNUP = 'https://app.batup.fr/signup?source=calculateur-taux-horaire';
 
@@ -44,6 +58,26 @@ describe('événements de conversion des calculateurs (#18)', () => {
     fire('input', el('INPUT'));
     fire('change', el('SELECT'));
     expect(send).toHaveBeenCalledTimes(1);
+    expect(send).toHaveBeenCalledWith('calcul_termine', { outil: 'calculateur-taux-horaire-btp' });
+  });
+
+  it('saisie avant « Accepter » : non marquée, comptée à la saisie suivante après accord', () => {
+    const { send, fire, state } = setup();
+    state.consent = false;
+    fire('input', el('INPUT'));
+    state.consent = true;
+    fire('input', el('INPUT'));
+    fire('input', el('INPUT'));
+    expect(send).toHaveBeenCalledTimes(2); // 1 tentative refusée + 1 envoi réel, puis plus rien
+    expect(send.mock.results.map((r) => r.value)).toEqual([false, true]);
+  });
+
+  it('aucun résultat affiché : pas de calcul_termine, envoyé dès que le résultat apparaît', () => {
+    const { send, fire, state } = setup('/calculateur-taux-horaire-btp', { result: false });
+    fire('input', el('INPUT'));
+    expect(send).not.toHaveBeenCalled();
+    state.result = true;
+    fire('input', el('INPUT'));
     expect(send).toHaveBeenCalledWith('calcul_termine', { outil: 'calculateur-taux-horaire-btp' });
   });
 
@@ -82,6 +116,20 @@ describe('événements de conversion des calculateurs (#18)', () => {
       ['clic_inscription', { outil: 'calculateur-taux-horaire-btp', emplacement: 'pied_de_page' }],
       ['clic_inscription', { outil: 'calculateur-taux-horaire-btp', emplacement: 'bandeau' }],
     ]);
+  });
+
+  it('clic milieu (auxclick) compté, clic droit ignoré', () => {
+    const { send, fire } = setup();
+    fire('auxclick', el('A', { href: SIGNUP }), 1);
+    fire('auxclick', el('A', { href: SIGNUP }), 2);
+    expect(send.mock.calls).toEqual([
+      ['clic_inscription', { outil: 'calculateur-taux-horaire-btp', emplacement: 'bandeau' }],
+    ]);
+  });
+
+  it('GatedReveal porte le repère du résultat', () => {
+    const src = readFileSync(new URL('../components/GatedReveal.tsx', import.meta.url), 'utf8');
+    expect(src).toMatch(/<div[^>]*data-resultat/);
   });
 
   it('les autres liens ne comptent pas', () => {
