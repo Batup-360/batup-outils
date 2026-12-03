@@ -1,6 +1,7 @@
 import { Link } from 'wouter';
 import { APP_BASE, MARKETING_BASE } from '@/lib/urls';
 import { ouvrirPreferencesCookies } from '@/lib/consent';
+import { useSignupHref } from '@/lib/utm';
 
 /**
  * Footer aligné sur batup.fr : carte anthracite arrondie avec halos violets,
@@ -127,6 +128,16 @@ const SECTIONS: FooterSection[] = [
   },
 ];
 
+/** Lien externe du pied de page ; « S'inscrire » y reçoit les UTM de la visite (#12). */
+function ExternalFooterLink({ link }: { link: FooterLink }) {
+  const href = useSignupHref(link.href);
+  return (
+    <a href={href} className="text-sm text-white/60 transition-colors hover:text-white">
+      {link.label}
+    </a>
+  );
+}
+
 const SIGNUP_GRADIENT = 'linear-gradient(135deg, #BFC6F4, #7076F1, #5368EE)';
 
 export function PublicFooter() {
@@ -200,12 +211,7 @@ export function PublicFooter() {
                       {section.links.map((link) =>
                         link.external ? (
                           <li key={link.href}>
-                            <a
-                              href={link.href}
-                              className="text-sm text-white/60 transition-colors hover:text-white"
-                            >
-                              {link.label}
-                            </a>
+                            <ExternalFooterLink link={link} />
                           </li>
                         ) : (
                           <li key={link.href}>

@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { Button } from './ui';
 import { useEmbedSlug } from '@/lib/embed-context';
 import { emitEmbedResult, validEmbedLines, type EmbedResultPayload } from '@/lib/embed-result';
+import { useSignupHref } from '@/lib/utm';
 
 /**
  * CTA « Essayer Batup gratuitement » commun à tous les calculateurs.
@@ -30,6 +31,7 @@ export function ToolCta({
   embedResult?: EmbedResultPayload;
 }) {
   const embedSlug = useEmbedSlug();
+  const signupHref = useSignupHref(href);
   if (embedSlug !== null) {
     if (!embedResult || validEmbedLines(embedResult.lines).length === 0) return null;
     return (
@@ -48,7 +50,7 @@ export function ToolCta({
   }
   return (
     <div className={className}>
-      <a href={href} data-testid="cta-signup">
+      <a href={signupHref} data-testid="cta-signup">
         <Button className="h-11 w-full rounded-full">
           Essayer Batup gratuitement
           <ArrowRight className="ml-2 h-4 w-4" />
