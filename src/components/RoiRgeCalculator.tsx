@@ -6,6 +6,7 @@ import { StickyResultBar } from './StickyResultBar';
 import { GatedReveal } from './GatedReveal';
 import { useEmailGate } from '@/lib/email-gate-context';
 import { useEmbedded } from '@/lib/embed-context';
+import { useSignupHref } from '@/lib/utm';
 
 const TOOL_SLUG = 'calculateur-roi-certification-rge';
 const TOOL_LABEL = 'Calculateur ROI certification RGE';
@@ -128,6 +129,7 @@ export function RoiRgeCalculator() {
     });
     return `${APP_BASE}/signup?${params.toString()}`;
   }, [results.roiAn1Pct, results.breakEven]);
+  const ctaSignupWithUtm = useSignupHref(ctaSignupHref);
 
   const verdictCfg = VERDICT_CONFIG[results.verdict];
   const VerdictIcon = verdictCfg.Icon;
@@ -401,7 +403,7 @@ export function RoiRgeCalculator() {
 
               {!embedded && (
                 <div className="pt-2">
-                  <a href={ctaSignupHref} data-testid="cta-signup">
+                  <a href={ctaSignupWithUtm} data-testid="cta-signup">
                     <Button className="h-11 w-full rounded-full">
                       Automatiser le suivi de mes chantiers RGE
                       <ArrowRight className="ml-2 h-4 w-4" />
