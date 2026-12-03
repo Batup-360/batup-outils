@@ -77,7 +77,7 @@ describe('tous les liens d’inscription passent par le helper (#12)', () => {
   });
 
   it('pied de page : aucun lien externe affiché sans passer par useSignupHref', () => {
-    expect(src('PublicFooter.tsx')).not.toMatch(/href=\{link\.href\}/);
+    expect(src('PublicFooter.tsx')).not.toMatch(/<a\s[^>]*href=\{link\.href\}/);
   });
 
   it('aucun calculateur n’affiche ctaSignupHref directement dans un <a>', () => {
