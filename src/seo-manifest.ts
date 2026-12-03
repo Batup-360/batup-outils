@@ -576,6 +576,15 @@ const LOGICIEL_DEVIS_FACTURE: BlogLink = {
   label: 'Logiciel de devis et facture pour le bâtiment Batup',
 };
 
+const page = (path: string, label: string): BlogLink => ({ href: `${WWW}${path}`, label });
+const METIER_MACON = page('/logiciel-macon', 'Logiciel maçon : devis, factures et suivi de chantier');
+const METIER_CARRELEUR = page('/logiciel-carreleur', 'Logiciel carreleur : devis au m², factures et calepinage');
+const METIER_PLAQUISTE = page('/logiciel-plaquiste', 'Logiciel plaquiste et plâtrier : devis et métré BA13');
+const METIER_PEINTRE = page('/logiciel-peintre', 'Logiciel peintre bâtiment : devis au m², planning');
+const METIER_MENUISIER = page('/logiciel-menuisier', 'Logiciel menuisier : devis pose, commandes, planning');
+const METIER_COUVREUR = page('/logiciel-couvreur', 'Logiciel couvreur : devis toiture et planning');
+const METIER_PAYSAGISTE = page('/logiciel-paysagiste', 'Logiciel paysagiste : devis, factures et contrats d’entretien');
+
 /** Articles et pages de www.batup.fr à lire après l'outil (liens dans le HTML prérendu et dans l'appli). */
 export const BLOG_LINKS: Record<string, BlogLink[]> = {
   '/calculateur-retenue-de-garantie': [
@@ -606,5 +615,45 @@ export const BLOG_LINKS: Record<string, BlogLink[]> = {
   '/verificateur-mentions-obligatoires-facture-devis-btp': [LOGICIEL_DEVIS_FACTURE],
   '/calculateur-situation-travaux': [LOGICIEL_DEVIS_FACTURE],
   '/grille-salaires-minima-batiment': BLOG_GRILLE,
+  '/calculateur-beton': [METIER_MACON],
+  '/calculateur-mortier': [METIER_MACON],
+  '/calculateur-parpaings': [METIER_MACON],
+  '/calculateur-briques': [METIER_MACON],
+  '/calculateur-chape': [METIER_MACON],
+  '/calculateur-enduit-facade': [METIER_MACON],
+  '/calculateur-gravier-sable': [METIER_MACON],
+  '/calculateur-volume': [METIER_MACON],
+  '/calculateur-escalier': [METIER_MACON],
+  '/calculateur-carrelage': [METIER_CARRELEUR],
+  '/calculateur-placo': [METIER_PLAQUISTE],
+  '/calculateur-isolant': [METIER_PLAQUISTE],
+  '/calculateur-peinture': [METIER_PEINTRE],
+  '/calculateur-papier-peint': [METIER_PEINTRE],
+  '/calculateur-parquet': [METIER_MENUISIER],
+  '/calculateur-tuiles': [METIER_COUVREUR],
+  '/calculateur-pente-toiture': [METIER_COUVREUR],
+  '/calculateur-terrasse': [METIER_PAYSAGISTE],
+  '/calculateur-consommation-materiaux': [
+    page('/gestion-stocks-btp', 'Gestion des stocks et commandes BTP'),
+  ],
+  '/calculateur-surface': [
+    page('/blog/comment-creer-devis-btp-professionnel-rentable', 'Comment créer un devis BTP rentable'),
+  ],
+  '/calculateur-dgd-decompte-general-definitif': [
+    page('/centre-aide/guides/avenants-et-dgd', 'Gérer les avenants et le décompte final (DGD) d’un marché'),
+  ],
+  '/calculateur-heures-supplementaires-btp': [
+    page('/pointage-chantier', 'Pointage chantier : les heures depuis le téléphone'),
+  ],
+  '/calculateur-prime-anciennete-ccn-batiment': [
+    page('/logiciel-sirh-btp', 'Logiciel RH BTP : congés, paie et CIBTP'),
+  ],
+  '/calculateur-revision-prix-index-bt': [
+    page('/rentabilite-chantier-btp', 'Rentabilité chantier : marges et coûts en temps réel'),
+  ],
+  '/calculateur-roi-certification-rge': [
+    page('/logiciel-energies-renouvelables', 'Logiciel énergies renouvelables : devis et aides'),
+  ],
+  '/calculateur-tva': BLOG_TVA,
   ...Object.fromEntries(REGIONS.map((r) => [`/grille-salaires-minima-batiment/${r.key}`, BLOG_GRILLE])),
 };
