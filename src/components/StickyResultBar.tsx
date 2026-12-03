@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { useEmbedded } from '@/lib/embed-context';
+import { useSignupHref } from '@/lib/utm';
 
 interface StickyResultBarProps {
   /** Short tool-specific label, e.g. "Taux à facturer", "Prix HT". */
@@ -28,6 +29,7 @@ export function StickyResultBar({
   ctaLabel = 'Essayer Batup',
 }: StickyResultBarProps) {
   const embedded = useEmbedded();
+  const signupHref = useSignupHref(ctaHref);
   if (embedded) return null; // position:fixed breaks inside an iframe modal
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white shadow-[0_-2px_12px_rgba(0,0,0,0.08)] lg:hidden">
@@ -37,7 +39,7 @@ export function StickyResultBar({
           <p className="truncate text-lg font-bold leading-tight text-brand-500">{value}</p>
         </div>
         <a
-          href={ctaHref}
+          href={signupHref}
           className="inline-flex flex-shrink-0 items-center justify-center gap-1 rounded-full bg-brand-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
         >
           {ctaLabel}

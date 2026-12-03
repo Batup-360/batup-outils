@@ -1,5 +1,6 @@
 import { ArrowRight, Check } from 'lucide-react';
 import { APP_BASE, MARKETING_BASE } from '@/lib/urls';
+import { useSignupHref } from '@/lib/utm';
 
 /**
  * CTA banner aligné sur batup.fr (CTA.astro) :
@@ -27,6 +28,7 @@ export function SignupCTABanner({
   signupHref = `${APP_BASE}/signup`,
   demoHref = `${MARKETING_BASE}/demander-une-demo`,
 }: SignupCTABannerProps) {
+  const signupWithUtm = useSignupHref(signupHref);
   return (
     <section className="relative z-10 overflow-hidden bg-white pt-4 pb-10 lg:pb-16">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -186,7 +188,7 @@ export function SignupCTABanner({
             {/* Boutons */}
             <div className="mb-5 flex flex-col items-center justify-center gap-3 sm:flex-row lg:items-start lg:justify-start">
               <a
-                href={signupHref}
+                href={signupWithUtm}
                 className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
                 style={{ background: CTA_GRADIENT }}
               >

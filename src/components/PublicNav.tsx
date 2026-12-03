@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { Link } from 'wouter';
 import { APP_BASE, MARKETING_BASE } from '@/lib/urls';
+import { useSignupHref } from '@/lib/utm';
 
 /**
  * Marketing navbar — dark floating pill matching batup.fr.
@@ -222,6 +223,7 @@ export function PublicNav({
   signupHref = `${APP_BASE}/signup`,
   loginHref = `${APP_BASE}/login`,
 }: PublicNavProps) {
+  const signupWithUtm = useSignupHref(signupHref);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [ressourcesOpen, setRessourcesOpen] = useState(false);
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -547,7 +549,7 @@ export function PublicNav({
               Se connecter
             </a>
             <a
-              href={signupHref}
+              href={signupWithUtm}
               className="inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#7076F1]/25"
               style={{ background: SIGNUP_GRADIENT }}
             >
@@ -1062,7 +1064,7 @@ export function PublicNav({
                 Se connecter
               </a>
               <a
-                href={signupHref}
+                href={signupWithUtm}
                 className="inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold text-white"
                 style={{ background: SIGNUP_GRADIENT }}
                 onClick={() => setMobileOpen(false)}

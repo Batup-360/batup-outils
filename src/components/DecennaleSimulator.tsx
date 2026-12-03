@@ -6,6 +6,7 @@ import { StickyResultBar } from './StickyResultBar';
 import { GatedReveal } from './GatedReveal';
 import { useEmailGate } from '@/lib/email-gate-context';
 import { useEmbedded } from '@/lib/embed-context';
+import { useSignupHref } from '@/lib/utm';
 
 const TOOL_SLUG = 'simulateur-decennale-btp';
 const TOOL_LABEL = 'Simulateur assurance décennale BTP';
@@ -231,6 +232,7 @@ export function DecennaleSimulator() {
     });
     return `${APP_BASE}/signup?${params.toString()}`;
   }, [inputs.metier]);
+  const ctaSignupWithUtm = useSignupHref(ctaSignupHref);
 
   return (
     <div className="grid gap-6 pb-20 lg:grid-cols-5 lg:pb-0">
@@ -417,7 +419,7 @@ export function DecennaleSimulator() {
                 </a>
                 {!embedded && (
                   <a
-                    href={ctaSignupHref}
+                    href={ctaSignupWithUtm}
                     data-testid="cta-signup"
                     className="mt-3 block text-center text-xs font-medium text-gray-500 transition-colors hover:text-brand-600"
                   >
