@@ -1,6 +1,6 @@
 name: CI
 # Typecheck + tests sur chaque PR (le dépôt n'avait aucune vérification automatique).
-# Même runner que batup-shop et batup-place.
+# Dépôt public : runner hébergé par GitHub (les runners auto-hébergés ne sont pas ouverts aux dépôts publics).
 on:
   pull_request:
     branches: [main]
@@ -10,9 +10,7 @@ permissions:
   contents: read
 jobs:
   check:
-    # Runner auto-hébergé partagé : jamais le code d'une PR venant d'un fork.
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: [self-hosted, batup-ci-pr]
+    runs-on: ubuntu-latest
     steps:
       # Actions épinglées par SHA (tag en commentaire), comme batup-place.
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2

@@ -26,13 +26,16 @@ function session(): Store | null {
   }
 }
 
-/** UTM présents dans une query string (valeurs vides ignorées, longueur bornée). */
+/**
+ * UTM présents dans une query string (valeurs vides ignorées, longueur bornée). Une valeur qui
+ * contient « @ » ou « ＠ » est écartée : une adresse e-mail ne doit jamais partir dans l'URL de l'ERP.
+ */
 export function parseUtm(search: string): Utm {
   const p = new URLSearchParams(search);
   const utm: Utm = {};
   for (const k of UTM_KEYS) {
     const v = p.get(k)?.trim().slice(0, MAX_LEN);
-    if (v) utm[k] = v;
+    if (v && !/[@＠]/.test(v)) utm[k] = v;
   }
   return utm;
 }

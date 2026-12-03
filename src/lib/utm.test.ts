@@ -52,6 +52,14 @@ describe('UTM de l’arrivée vers les boutons d’inscription (#12)', () => {
     expect(utm.utm_source).toHaveLength(100);
   });
 
+  it('écarte toute valeur qui ressemble à un e-mail (« @ » ou « ＠ »)', () => {
+    const utm = parseUtm('?utm_source=jean%40exemple.fr&utm_campaign=jean%EF%BC%A0exemple.fr&utm_medium=cpc');
+    expect(utm).toEqual({ utm_medium: 'cpc' });
+    const store = memoryStore();
+    captureUtm('?utm_source=jean@exemple.fr', store);
+    expect(withUtm(CTA, readUtm(store))).toBe(CTA);
+  });
+
   it('stockage indisponible : aucune erreur, lien inchangé', () => {
     expect(() => captureUtm('?utm_source=x', null)).not.toThrow();
     expect(withUtm(CTA, readUtm(null))).toBe(CTA);
@@ -64,8 +72,12 @@ describe('tous les liens d’inscription passent par le helper (#12)', () => {
   const src = (f: string) => readFileSync(dir + f, 'utf8');
 
   it('composants qui affichent le lien : useSignupHref', () => {
-    for (const f of ['ToolCta.tsx', 'StickyResultBar.tsx', 'SignupCTABanner.tsx', 'PublicNav.tsx'])
+    for (const f of ['ToolCta.tsx', 'StickyResultBar.tsx', 'SignupCTABanner.tsx', 'PublicNav.tsx', 'PublicFooter.tsx'])
       expect(src(f), f).toContain('useSignupHref(');
+  });
+
+  it('pied de page : aucun lien externe affiché sans passer par useSignupHref', () => {
+    expect(src('PublicFooter.tsx')).not.toMatch(/href=\{link\.href\}/);
   });
 
   it('aucun calculateur n’affiche ctaSignupHref directement dans un <a>', () => {
