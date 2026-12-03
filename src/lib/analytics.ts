@@ -109,3 +109,14 @@ export function trackPageView(path: string): void {
     hostname: window.location.hostname,
   });
 }
+
+/**
+ * Événement GA4 (#18) : mêmes gardes que les vues de page (consentement, hôte batup.fr, hors embed).
+ * Renvoie true seulement si l'événement est parti.
+ */
+export function trackEvent(name: string, params: Record<string, string>): boolean {
+  if (!initialized || typeof window === 'undefined' || !window.gtag) return false;
+  if (lireConsentement() !== 'accepte') return false;
+  window.gtag('event', name, params);
+  return true;
+}

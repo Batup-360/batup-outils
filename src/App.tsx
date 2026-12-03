@@ -7,6 +7,7 @@ import { EVENEMENT_CONSENTEMENT, type ChoixConsentement } from '@/lib/consent';
 import { CookieConsent } from '@/components/CookieConsent';
 import { METIERS } from '@/lib/salaires-metiers-btp';
 import { htmlPrerendu } from '@/lib/page-prerendue';
+import { conversionNewPage } from '@/lib/conversion-events';
 
 const Home = lazy(() => import('./pages/home'));
 const NotFound = lazy(() => import('./pages/not-found'));
@@ -96,6 +97,7 @@ function AnalyticsTracker() {
   }, []);
   useEffect(() => {
     trackPageView(location);
+    conversionNewPage();
   }, [location]);
   return null;
 }
