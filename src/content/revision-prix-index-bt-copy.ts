@@ -13,7 +13,7 @@ export const revisionPrixIndexBTCopy = {
   },
   hero: {
     h1: 'Calculateur de révision de prix BTP (Index BT)',
-    lede: "Sur un marché de longue durée, le prix initial ne suit pas l'inflation des matériaux et de la main-d'œuvre. Cet outil applique la formule officielle de révision CCAG-Travaux (art. 10.4) à partir des index BT INSEE. Vous obtenez le prix révisé en quelques secondes — gratuit, sans inscription.",
+    lede: "Sur un marché de longue durée, le prix initial ne suit pas l'inflation des matériaux et de la main-d'œuvre. Cet outil applique la formule officielle de révision CCAG-Travaux (art. 10.4) à partir des index BT INSEE. Vous obtenez le prix révisé en quelques secondes, gratuit, sans inscription.",
   },
   ctaBanner: {
     title: 'Sur un marché de 18 mois, une révision oubliée = 2 à 4 % de marge envolée',
@@ -35,7 +35,7 @@ export const revisionPrixIndexBTCopy = {
       },
       {
         heading: "3. Le mois zéro (BT_0) gèle le prix initial",
-        body: "BT_0 est la valeur de l'index figée à la date contractuelle d'origine. Cette date est définie dans le CCAP ou la convention : le plus souvent c'est le mois de remise de l'offre, ou le mois M − 1 de la signature. Une fois fixée, elle ne bouge plus pendant toute la vie du marché. Si le BT_0 est mal identifié, toutes les révisions ultérieures sont fausses — c'est l'erreur la plus fréquente.",
+        body: "BT_0 est la valeur de l'index figée à la date contractuelle d'origine. Cette date est définie dans le CCAP ou la convention : le plus souvent c'est le mois de remise de l'offre, ou le mois M − 1 de la signature. Une fois fixée, elle ne bouge plus pendant toute la vie du marché. Si le BT_0 est mal identifié, toutes les révisions ultérieures sont fausses, c'est l'erreur la plus fréquente.",
       },
       {
         heading: "4. La part fixe (0,15) protège des fluctuations excessives",
@@ -43,7 +43,7 @@ export const revisionPrixIndexBTCopy = {
       },
       {
         heading: "5. Révision appliquée à chaque situation, pas a posteriori",
-        body: "La révision se calcule sur chaque situation de travaux (acompte mensuel) en prenant le BT_n du mois d'exécution réelle des prestations, pas le mois de facturation. Le solde final est révisé au BT_n du mois de la dernière prestation. Si vous oubliez de réviser pendant 12 mois sur un marché en forte inflation, vous perdez plusieurs points de marge — c'est de l'argent dû qui vous échappe.",
+        body: "La révision se calcule sur chaque situation de travaux (acompte mensuel) en prenant le BT_n du mois d'exécution réelle des prestations, pas le mois de facturation. Le solde final est révisé au BT_n du mois de la dernière prestation. Si vous oubliez de réviser pendant 12 mois sur un marché en forte inflation, vous perdez plusieurs points de marge, c'est de l'argent dû qui vous échappe.",
       },
     ],
   },

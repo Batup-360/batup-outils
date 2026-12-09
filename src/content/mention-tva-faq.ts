@@ -19,7 +19,7 @@ export const mentionTvaFAQ: FAQItem[] = [
   {
     question: 'L’attestation TVA (Cerfa 1300 / 1301) est-elle encore obligatoire ?',
     answer:
-      "Non, plus depuis le 1er mars 2025. Le formulaire CERFA d'attestation a été supprimé : il est remplacé par une mention de certification que le client appose et signe directement sur le devis ou la facture. Beaucoup de sites indiquent encore le contraire — c'est faux. La règle est confirmée par le BOFiP BOI-TVA-LIQ-30-20-90-40 du 22 octobre 2025.",
+      "Non, plus depuis le 1er mars 2025. Le formulaire CERFA d'attestation a été supprimé : il est remplacé par une mention de certification que le client appose et signe directement sur le devis ou la facture. Beaucoup de sites indiquent encore le contraire, c'est faux. La règle est confirmée par le BOFiP BOI-TVA-LIQ-30-20-90-40 du 22 octobre 2025.",
   },
   {
     question: 'Faut-il la mention si les travaux sont inférieurs à 1 000 € ?',

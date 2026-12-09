@@ -19,7 +19,7 @@ export const tauxHoraireFAQ: FAQItem[] = [
   {
     question: 'Quel est le taux horaire minimum dans le bâtiment ?',
     answer:
-      "Il n'existe pas de taux horaire de vente minimum réglementaire — seul le SMIC encadre les salaires (environ 12 €/h brut). Votre taux minimum est votre seuil de rentabilité : le coût horaire en dessous duquel vous perdez de l'argent. Le calculateur le donne (coût de revient horaire) : facturer en dessous, c'est travailler à perte.",
+      "Il n'existe pas de taux horaire de vente minimum réglementaire, seul le SMIC encadre les salaires (environ 12 €/h brut). Votre taux minimum est votre seuil de rentabilité : le coût horaire en dessous duquel vous perdez de l'argent. Le calculateur le donne (coût de revient horaire) : facturer en dessous, c'est travailler à perte.",
   },
   {
     question: 'Faut-il afficher son taux horaire en HT ou en TTC sur le devis ?',
@@ -34,7 +34,7 @@ export const tauxHoraireFAQ: FAQItem[] = [
   {
     question: 'Comment justifier un taux horaire élevé face à un client qui négocie ?',
     answer:
-      "Détaillez ce que couvre l'heure : main-d'œuvre qualifiée, charges sociales, assurance décennale, matériel, garantie et SAV — pas seulement le temps passé. Un taux plus élevé qu'un concurrent traduit souvent une vraie couverture d'assurance et une pérennité. Présentez un devis clair et chiffré : un prix argumenté se défend mieux qu'un prix bas non expliqué.",
+      "Détaillez ce que couvre l'heure : main-d'œuvre qualifiée, charges sociales, assurance décennale, matériel, garantie et SAV, pas seulement le temps passé. Un taux plus élevé qu'un concurrent traduit souvent une vraie couverture d'assurance et une pérennité. Présentez un devis clair et chiffré : un prix argumenté se défend mieux qu'un prix bas non expliqué.",
   },
   {
     question: 'Comment ne plus perdre de temps à recalculer son taux horaire ?',

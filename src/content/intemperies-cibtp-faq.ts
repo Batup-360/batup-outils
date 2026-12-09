@@ -19,7 +19,7 @@ export const intemperiesCibtpFAQ: FAQItem[] = [
   {
     question: 'Qu’est-ce que la carence d’une heure sur les intempéries ?',
     answer:
-      "La première heure du premier arrêt n'est pas indemnisée : c'est la carence, fixée à 1 heure. Attention, beaucoup de sources parlent à tort d'une « carence de 10 jours » — c'est faux pour le régime intempéries du BTP. Le calculateur déduit automatiquement cette heure de carence du total indemnisable.",
+      "La première heure du premier arrêt n'est pas indemnisée : c'est la carence, fixée à 1 heure. Attention, beaucoup de sources parlent à tort d'une « carence de 10 jours », c'est faux pour le régime intempéries du BTP. Le calculateur déduit automatiquement cette heure de carence du total indemnisable.",
   },
   {
     question: 'La canicule est-elle indemnisée au titre des intempéries ?',

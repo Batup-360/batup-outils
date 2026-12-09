@@ -24,7 +24,7 @@ export const decennaleFAQ: FAQItem[] = [
   {
     question: "Comment réduire le tarif de ma décennale ?",
     answer:
-      "Cinq leviers efficaces : 1) faites jouer la concurrence chaque année (au moins 3 devis courtiers spécialisés BTP), 2) maintenez un dossier sinistralité propre — un sinistre majoré la prime de 40 %, 3) regroupez vos contrats (RC pro + décennale + flotte auto) chez le même courtier pour obtenir une remise, 4) documentez votre démarche qualité (Qualibat, RGE, photos avant/après) — certains assureurs en tiennent compte, 5) ajustez votre déclaration de CA annuelle à la baisse en début d'année si vous prévoyez une activité réduite.",
+      "Cinq leviers efficaces : 1) faites jouer la concurrence chaque année (au moins 3 devis courtiers spécialisés BTP), 2) maintenez un dossier sinistralité propre, un sinistre majoré la prime de 40 %, 3) regroupez vos contrats (RC pro + décennale + flotte auto) chez le même courtier pour obtenir une remise, 4) documentez votre démarche qualité (Qualibat, RGE, photos avant/après), certains assureurs en tiennent compte, 5) ajustez votre déclaration de CA annuelle à la baisse en début d'année si vous prévoyez une activité réduite.",
   },
   {
     question: "Que se passe-t-il en cas de sinistre décennal ?",

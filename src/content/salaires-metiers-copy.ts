@@ -27,7 +27,7 @@ export const salairesMetiersCopy = {
       },
       {
         heading: '3. Le marché, la région et les primes',
-        body: "La tension sur les métiers (grutier, couvreur, soudeur…), la région et la taille de l'entreprise tirent les salaires. À cela s'ajoutent les indemnités propres au BTP : paniers, trajets, grands déplacements, heures supplémentaires — qui pèsent lourd dans le net réellement perçu.",
+        body: "La tension sur les métiers (grutier, couvreur, soudeur…), la région et la taille de l'entreprise tirent les salaires. À cela s'ajoutent les indemnités propres au BTP : paniers, trajets, grands déplacements, heures supplémentaires, qui pèsent lourd dans le net réellement perçu.",
       },
     ],
   },

@@ -17,7 +17,7 @@ export const retenueGarantieCopy = {
   ctaBanner: {
     title: 'Plus jamais de retenue de garantie oubliée dans Excel',
     subtitle:
-      "Batup vous alerte automatiquement 30 jours avant chaque date de libération. Suivi de toutes vos retenues, statut des réserves, relances clients automatisées — votre trésorerie ne dort plus.",
+      "Batup vous alerte automatiquement 30 jours avant chaque date de libération. Suivi de toutes vos retenues, statut des réserves, relances clients automatisées, votre trésorerie ne dort plus.",
   },
   methodology: {
     title: 'Comment fonctionne la retenue de garantie en France',
@@ -38,7 +38,7 @@ export const retenueGarantieCopy = {
       },
       {
         heading: '4. Caution bancaire en substitution',
-        body: "L'entrepreneur peut substituer à la retenue une caution personnelle et solidaire émise par un établissement financier (banque, organisme de cautionnement). Le client est alors obligé d'accepter et de verser 100 % du marché. C'est un levier de trésorerie majeur, notamment sur les chantiers à fort capital immobilisé. Coût : 1 à 3 % par an du montant cautionné, à comparer au coût d'opportunité de 5 % immobilisé.",
+        body: "L'entrepreneur peut substituer à la retenue une caution personnelle et solidaire émise par un établissement financier (banque, organisme de cautionnement). Le client est alors obligé d'accepter et de verser 100 % du marché. Vous gardez votre trésorerie, surtout sur les chantiers à fort capital immobilisé. Coût : 1 à 3 % par an du montant cautionné, à comparer au coût d'opportunité de 5 % immobilisé.",
       },
     ],
   },

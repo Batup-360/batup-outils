@@ -4,7 +4,7 @@ export const rcProFAQ: FAQItem[] = [
   {
     question: 'La RC Pro est-elle obligatoire pour un artisan du bâtiment ?',
     answer:
-      "Non, la RC Pro n'est pas obligatoire par la loi pour un artisan du BTP — c'est la garantie décennale qui l'est (loi Spinetta 1978). Beaucoup de sites l'affirment à tort. En pratique, la RC Pro est exigée par la quasi-totalité des clients, maîtres d'ouvrage et donneurs d'ordre : sans elle, vous financez vous-même le moindre dommage causé à un tiers pendant le chantier.",
+      "Non, la RC Pro n'est pas obligatoire par la loi pour un artisan du BTP, c'est la garantie décennale qui l'est (loi Spinetta 1978). Beaucoup de sites l'affirment à tort. En pratique, la RC Pro est exigée par la quasi-totalité des clients, maîtres d'ouvrage et donneurs d'ordre : sans elle, vous financez vous-même le moindre dommage causé à un tiers pendant le chantier.",
   },
   {
     question: 'Quelle est la différence entre la RC Pro et la garantie décennale ?',

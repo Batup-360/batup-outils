@@ -19,7 +19,7 @@ export const tvaAutoliquidationFAQ: FAQItem[] = [
   {
     question: 'Quelle mention mettre sur une facture en autoliquidation ?',
     answer:
-      "La mention obligatoire est le mot « Autoliquidation », sur une facture établie en HT sans TVA. En pratique, on écrit souvent la forme complète : « Autoliquidation — TVA due par le preneur (art. 283-2 nonies du CGI) ». L'absence de TVA et cette mention sont les deux éléments indispensables.",
+      "La mention obligatoire est le mot « Autoliquidation », sur une facture établie en HT sans TVA. En pratique, on écrit souvent la forme complète : « Autoliquidation : TVA due par le preneur (art. 283-2 nonies du CGI) ». L'absence de TVA et cette mention sont les deux éléments indispensables.",
   },
   {
     question: 'Quel taux de TVA appliquer en autoliquidation ?',

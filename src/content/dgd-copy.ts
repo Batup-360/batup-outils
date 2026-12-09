@@ -12,12 +12,12 @@ export const dgdCopy = {
   },
   hero: {
     h1: 'Calculateur DGD : décompte général définitif',
-    lede: "Le DGD est le moment où la trésorerie se joue : avenants, révisions, pénalités, retenue, acomptes — chaque ligne compte. Cet outil applique les règles du CCAG travaux et de la Loi 71-584, et vous donne le solde exact à percevoir (ou à rembourser) en fin de chantier. Gratuit, sans inscription.",
+    lede: "Le DGD est le moment où la trésorerie se joue : avenants, révisions, pénalités, retenue, acomptes, chaque ligne compte. Cet outil applique les règles du CCAG travaux et de la Loi 71-584, et vous donne le solde exact à percevoir (ou à rembourser) en fin de chantier. Gratuit, sans inscription.",
   },
   ctaBanner: {
     title: 'Le DGD est le moment où la trésorerie se joue',
     subtitle:
-      "Batup suit en temps réel avenants, révisions, retenues et pénalités sur chaque chantier. Au moment du DGD, vous avez le décompte prêt en 1 clic — pas de mauvaise surprise, pas de litige avec le maître d'ouvrage.",
+      "Batup suit en temps réel avenants, révisions, retenues et pénalités sur chaque chantier. Au moment du DGD, vous avez le décompte prêt en 1 clic, pas de mauvaise surprise, pas de litige avec le maître d'ouvrage.",
   },
   methodology: {
     title: 'Comment se calcule un décompte général définitif (DGD)',
@@ -38,7 +38,7 @@ export const dgdCopy = {
       },
       {
         heading: '4. Retenue de garantie : 5 % du TTC, à libérer 1 an après réception sans réserves',
-        body: "La retenue de 5 % (Loi 71-584 du 16 juillet 1971) se calcule sur le montant TTC et reste consignée jusqu'à 1 an après la date de réception, ou jusqu'à la levée écrite des réserves. Elle s'ajoute au solde du DGD au moment de sa libération, sauf si une caution bancaire personnelle et solidaire a été substituée dès le départ — auquel cas la retenue est nulle et le DGD intègre 100 % du dû. Activez l'option « Caution bancaire en substitution » du calculateur pour modéliser ce cas.",
+        body: "La retenue de 5 % (Loi 71-584 du 16 juillet 1971) se calcule sur le montant TTC et reste consignée jusqu'à 1 an après la date de réception, ou jusqu'à la levée écrite des réserves. Elle s'ajoute au solde du DGD au moment de sa libération, sauf si une caution bancaire personnelle et solidaire a été substituée dès le départ, auquel cas la retenue est nulle et le DGD intègre 100 % du dû. Activez l'option « Caution bancaire en substitution » du calculateur pour modéliser ce cas.",
       },
     ],
   },

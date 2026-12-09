@@ -17,7 +17,7 @@ export const statutJuridiqueCopy = {
   ctaBanner: {
     title: 'Le bon statut n’est qu’une étape',
     subtitle:
-      "Une fois le statut choisi, il vous faut un outil pour piloter votre activité au quotidien. Batup réunit devis conformes, suivi de marges, pointage chantier et facturation — gratuit 30 jours, sans carte bancaire.",
+      "Une fois le statut choisi, il vous faut un outil pour piloter votre activité au quotidien. Batup réunit devis conformes, suivi de marges, pointage chantier et facturation, gratuit 30 jours, sans carte bancaire.",
   },
   methodology: {
     title: 'Comment on calcule la recommandation',

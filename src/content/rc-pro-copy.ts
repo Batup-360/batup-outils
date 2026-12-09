@@ -17,16 +17,16 @@ export const rcProCopy = {
   ctaBanner: {
     title: 'Une fois assuré, pilotez votre activité au quotidien',
     subtitle:
-      "RC Pro souscrite, décennale en poche : il reste à structurer votre activité au quotidien. Devis, factures, chantiers, marges en temps réel — Batup centralise tout pour transformer vos couvertures en croissance saine.",
+      "RC Pro souscrite, décennale en poche : il reste à structurer votre activité au quotidien. Devis, factures, chantiers, marges en temps réel, Batup centralise tout pour transformer vos couvertures en croissance saine.",
   },
   methodology: {
     title: 'Comment on estime le prix de votre RC Pro BTP',
     intro:
-      "La Responsabilité Civile Professionnelle (RC Pro) couvre les dommages causés à des tiers (clients, voisins, passants) pendant ou après les travaux, sur les volets qui ne relèvent pas des garanties obligatoires (décennale, biennale, parfait achèvement). Elle n'est pas légalement obligatoire en BTP (contrairement à la décennale, art. L 241-1 du Code des assurances) : elle découle du droit commun de la responsabilité (art. 1240 du Code civil pour les dommages aux tiers) et reste exigée contractuellement dans la quasi-totalité des marchés — maîtres d'ouvrage publics (CCAG-Travaux 2021 art. 9), donneurs d'ordre B2B, organismes prêteurs. Notre fourchette s'appuie sur les barèmes courtiers BTP 2026 et combine cinq facteurs.",
+      "La Responsabilité Civile Professionnelle (RC Pro) couvre les dommages causés à des tiers (clients, voisins, passants) pendant ou après les travaux, sur les volets qui ne relèvent pas des garanties obligatoires (décennale, biennale, parfait achèvement). Elle n'est pas légalement obligatoire en BTP (contrairement à la décennale, art. L 241-1 du Code des assurances) : elle découle du droit commun de la responsabilité (art. 1240 du Code civil pour les dommages aux tiers) et reste exigée contractuellement dans la quasi-totalité des marchés, maîtres d'ouvrage publics (CCAG-Travaux 2021 art. 9), donneurs d'ordre B2B, organismes prêteurs. Notre fourchette s'appuie sur les barèmes courtiers BTP 2026 et combine cinq facteurs.",
     blocks: [
       {
         heading: '1. RC Pro vs décennale : deux contrats à ne pas confondre',
-        body: "La décennale (art. L 241-1 du Code des assurances, loi Spinetta) est légalement obligatoire et couvre les dommages à l'ouvrage (fissures, infiltrations, défaut structurel) pendant 10 ans après réception. La RC Pro couvre les dommages aux tiers : un voisin inondé pendant le chantier, un client blessé par un échafaudage, un dégât matériel hors du périmètre des travaux, une faute professionnelle pendant l'exécution. Elle n'est pas légalement obligatoire en BTP, mais reste exigée par la majorité des maîtres d'ouvrage et des donneurs d'ordre — c'est donc en pratique un contrat indispensable. Beaucoup de courtiers BTP proposent des packages combinés moins chers que les contrats séparés.",
+        body: "La décennale (art. L 241-1 du Code des assurances, loi Spinetta) est légalement obligatoire et couvre les dommages à l'ouvrage (fissures, infiltrations, défaut structurel) pendant 10 ans après réception. La RC Pro couvre les dommages aux tiers : un voisin inondé pendant le chantier, un client blessé par un échafaudage, un dégât matériel hors du périmètre des travaux, une faute professionnelle pendant l'exécution. Elle n'est pas légalement obligatoire en BTP, mais reste exigée par la majorité des maîtres d'ouvrage et des donneurs d'ordre, c'est donc en pratique un contrat indispensable. Beaucoup de courtiers BTP proposent des packages combinés moins chers que les contrats séparés.",
       },
       {
         heading: '2. Le métier exercé : la base tarifaire',
@@ -42,7 +42,7 @@ export const rcProCopy = {
       },
       {
         heading: '5. La sinistralité passée et le package décennale',
-        body: "Un sinistre RC Pro dans les 5 dernières années alourdit la prime de 30 %. Deux sinistres ou plus la majorent de 80 %. À l'inverse, regrouper RC Pro et décennale chez le même courtier permet d'obtenir un rabais courant de 15 % sur l'ensemble. C'est le levier d'économie le plus simple à activer : un seul interlocuteur, des garanties harmonisées et une remise contractuelle.",
+        body: "Un sinistre RC Pro dans les 5 dernières années alourdit la prime de 30 %. Deux sinistres ou plus la majorent de 80 %. À l'inverse, regrouper RC Pro et décennale chez le même courtier permet d'obtenir un rabais courant de 15 % sur l'ensemble. C'est l'économie la plus simple à obtenir : un seul interlocuteur, des garanties harmonisées et une remise contractuelle.",
       },
     ],
   },
