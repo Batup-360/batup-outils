@@ -149,6 +149,7 @@ const TOOL_ASTUCE: Record<string, AstuceKey> = {
   'calculateur-taux-horaire-btp': 'pricing',
   'calculateur-prix-chantier-btp': 'pricing',
   'calculateur-marge-nette-coefficient-btp': 'pricing',
+  'calculateur-cout-logiciel-devis-btp': 'pricing',
   'calculateur-charges-sociales-artisan-btp': 'pricing',
   'comparateur-statut-juridique-artisan-btp': 'pricing',
   // Paie & RH
