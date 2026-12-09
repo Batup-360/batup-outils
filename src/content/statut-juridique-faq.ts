@@ -29,7 +29,7 @@ export const statutJuridiqueFAQ: FAQItem[] = [
   {
     question: 'Quel statut récupère la TVA sur les achats de matériaux ?',
     answer:
-      "Tous les statuts hors micro en franchise. Attention : il faut distinguer le plafond du régime micro (77 700 € prestations / 188 700 € achat-revente en 2026) du seuil de franchise en base de TVA (art. 293 B CGI : 37 500 € prestations / 85 000 € livraisons de biens en 2026). En micro sous franchise TVA, vous ne facturez pas la TVA mais ne la récupérez pas non plus. Au-dessus du seuil de franchise (ou sur option), vous facturez la TVA et la récupérez sur vos achats. En EI au réel, EURL, SARL, SAS : récupération automatique. Pour un artisan BTP qui achète 30 000 € de matériaux/an, ça représente 6 000 € de TVA récupérée — un argument lourd pour quitter la micro dès que possible.",
+      "Tous les statuts hors micro en franchise. Attention : il faut distinguer le plafond du régime micro (77 700 € prestations / 188 700 € achat-revente en 2026) du seuil de franchise en base de TVA (art. 293 B CGI : 37 500 € prestations / 85 000 € livraisons de biens en 2026). En micro sous franchise TVA, vous ne facturez pas la TVA mais ne la récupérez pas non plus. Au-dessus du seuil de franchise (ou sur option), vous facturez la TVA et la récupérez sur vos achats. En EI au réel, EURL, SARL, SAS : récupération automatique. Pour un artisan BTP qui achète 30 000 € de matériaux/an, ça représente 6 000 € de TVA récupérée, un argument lourd pour quitter la micro dès que possible.",
   },
   {
     question: "Le statut peut-il être changé en cours de route ?",
@@ -44,6 +44,6 @@ export const statutJuridiqueFAQ: FAQItem[] = [
   {
     question: 'Cette recommandation remplace-t-elle un avis d’expert-comptable ?',
     answer:
-      "Non. Cet outil donne une orientation basée sur les seuils légaux et les retours terrain les plus courants en BTP. Votre situation personnelle (régime matrimonial, dettes existantes, foyer fiscal, perspectives de cession dans 5-10 ans, projets de recrutement, etc.) peut totalement changer le bon choix. Les chiffres et seuils sont indicatifs (barème 2026). Confirmez avec votre comptable avant toute décision juridique ou d'immatriculation. La consultation d'un expert-comptable coûte 150 à 300 € — c'est un investissement minuscule par rapport à un mauvais statut.",
+      "Non. Cet outil donne une orientation basée sur les seuils légaux et les retours terrain les plus courants en BTP. Votre situation personnelle (régime matrimonial, dettes existantes, foyer fiscal, perspectives de cession dans 5-10 ans, projets de recrutement, etc.) peut totalement changer le bon choix. Les chiffres et seuils sont indicatifs (barème 2026). Confirmez avec votre comptable avant toute décision juridique ou d'immatriculation. La consultation d'un expert-comptable coûte 150 à 300 €, c'est un investissement minuscule par rapport à un mauvais statut.",
   },
 ];

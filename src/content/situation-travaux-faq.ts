@@ -19,7 +19,7 @@ export const situationTravauxFAQ: FAQItem[] = [
   {
     question: 'Comment déduire les situations déjà facturées ?',
     answer:
-      "On raisonne en cumulé : on calcule le montant total dû au titre de l'avancement atteint, puis on retranche la somme de toutes les situations précédentes. C'est l'erreur la plus fréquente — oublier de déduire le déjà-facturé conduit à facturer deux fois. Le calculateur travaille en cumulé et n'affiche que le net à facturer pour la période.",
+      "On raisonne en cumulé : on calcule le montant total dû au titre de l'avancement atteint, puis on retranche la somme de toutes les situations précédentes. C'est l'erreur la plus fréquente, oublier de déduire le déjà-facturé conduit à facturer deux fois. Le calculateur travaille en cumulé et n'affiche que le net à facturer pour la période.",
   },
   {
     question: 'Faut-il appliquer la TVA sur une situation de travaux ?',

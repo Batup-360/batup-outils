@@ -22,7 +22,7 @@ export const tvaAutoliquidationCopy = {
   methodology: {
     title: 'Comment on détermine le régime de TVA applicable',
     intro:
-      "Le régime d'autoliquidation en sous-traitance BTP a été introduit par la loi de finances 2014 (article 283-2 nonies du CGI). Il ne s'applique que si trois conditions cumulatives sont remplies. Sinon, vous restez sur la TVA classique avec un taux qui dépend du chantier — ou sur la franchise en base si vous y êtes soumis.",
+      "Le régime d'autoliquidation en sous-traitance BTP a été introduit par la loi de finances 2014 (article 283-2 nonies du CGI). Il ne s'applique que si trois conditions cumulatives sont remplies. Sinon, vous restez sur la TVA classique avec un taux qui dépend du chantier, ou sur la franchise en base si vous y êtes soumis.",
     blocks: [
       {
         heading: '1. Vous êtes bien sous-traitant, pas titulaire du marché',
@@ -38,11 +38,11 @@ export const tvaAutoliquidationCopy = {
       },
       {
         heading: '4. La mention obligatoire sur la facture',
-        body: "Si l'autoliquidation s'applique, votre facture doit porter la mention « TVA due par le preneur — Autoliquidation, article 283-2 nonies du CGI ». Vous ne facturez pas de TVA : le montant est en HT seul. C'est votre client qui collecte et déduit la TVA dans sa propre déclaration. Une omission de cette mention expose à un redressement et à une amende de 5 % du montant facturé (art. 1737 du CGI).",
+        body: "Si l'autoliquidation s'applique, votre facture doit porter la mention « TVA due par le preneur, autoliquidation, article 283-2 nonies du CGI ». Vous ne facturez pas de TVA : le montant est en HT seul. C'est votre client qui collecte et déduit la TVA dans sa propre déclaration. Une omission de cette mention expose à un redressement et à une amende de 5 % du montant facturé (art. 1737 du CGI).",
       },
       {
         heading: '5. Le cas particulier de la franchise en base',
-        body: "Si vous êtes en franchise en base de TVA (art. 293 B du CGI, plafonds 2026 : 37 500 € — seuil majoré 41 250 € — pour les prestations de service, 85 000 € — seuil majoré 93 500 € — pour les livraisons de biens ; plafonds 2026 — la réforme du seuil unique à 25 000 € a été suspendue en mars 2025), l'autoliquidation ne s'applique pas : vous ne facturez aucune TVA dans tous les cas, et la mention « TVA non applicable — art. 293 B du CGI » remplace toute autre mention TVA.",
+        body: "Si vous êtes en franchise en base de TVA (art. 293 B du CGI, plafonds 2026 : 37 500 € (seuil majoré 41 250 €) pour les prestations de service, 85 000 € (seuil majoré 93 500 €) pour les livraisons de biens ; plafonds 2026, la réforme du seuil unique à 25 000 € a été suspendue en mars 2025), l'autoliquidation ne s'applique pas : vous ne facturez aucune TVA dans tous les cas, et la mention « TVA non applicable, art. 293 B du CGI » remplace toute autre mention TVA.",
       },
     ],
   },

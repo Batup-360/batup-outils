@@ -14,7 +14,7 @@ export const margeNetteFAQ: FAQItem[] = [
   {
     question: 'Quelle est la différence entre taux de marge et taux de marque ?',
     answer:
-      "Le taux de marge se calcule sur le coût d'achat (marge ÷ coût), le taux de marque sur le prix de vente (marge ÷ prix de vente). Les deux donnent des prix très différents pour un même pourcentage. Confondre les deux — annoncer « 30 % » sans préciser la base — fait chiffrer environ 5 points trop bas. Ici, la marge nette est calculée sur le prix de vente (taux de marque).",
+      "Le taux de marge se calcule sur le coût d'achat (marge ÷ coût), le taux de marque sur le prix de vente (marge ÷ prix de vente). Les deux donnent des prix très différents pour un même pourcentage. Confondre les deux (annoncer « 30 % » sans préciser la base) fait chiffrer environ 5 points trop bas. Ici, la marge nette est calculée sur le prix de vente (taux de marque).",
   },
   {
     question: 'Quel coefficient appliquer sur les matériaux dans le bâtiment ?',
@@ -39,6 +39,6 @@ export const margeNetteFAQ: FAQItem[] = [
   {
     question: 'Comment connaître la vraie marge nette de chaque chantier ?',
     answer:
-      "En suivant les coûts réels — heures pointées, achats, frais de structure — chantier par chantier, plutôt qu'en estimant sur Excel. Batup calcule la marge nette réelle de chaque chantier à partir de vos données terrain, pour repérer ceux qui rapportent vraiment et ajuster vos prix. Essai gratuit, sans carte bancaire.",
+      "En suivant les coûts réels (heures pointées, achats, frais de structure) chantier par chantier, plutôt qu'en estimant sur Excel. Batup calcule la marge nette réelle de chaque chantier à partir de vos données terrain, pour repérer ceux qui rapportent vraiment et ajuster vos prix. Essai gratuit, sans carte bancaire.",
   },
 ];

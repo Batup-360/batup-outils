@@ -26,15 +26,15 @@ export const margeNetteCopy = {
     blocks: [
       {
         heading: '1. Du coefficient vers le prix de vente',
-        body: "La formule directe : prix de vente = coût d'achat × coefficient. Un coefficient de 1,30 sur un coût de 100 € donne un PV de 130 €. C'est rapide, mais ça ne dit pas combien vous gagnez vraiment — le coefficient est calculé sur le coût, pas sur le PV.",
+        body: "La formule directe : prix de vente = coût d'achat × coefficient. Un coefficient de 1,30 sur un coût de 100 € donne un PV de 130 €. C'est rapide, mais ça ne dit pas combien vous gagnez vraiment, le coefficient est calculé sur le coût, pas sur le PV.",
       },
       {
         heading: '2. De la marge nette vers le prix de vente',
-        body: "La formule inverse, comptablement correcte : prix de vente = coût ÷ (1 − marge/100). Pour 100 € de coût et 23,08 % de marge nette cible, le PV = 100 ÷ 0,7692 = 130 €. La marge est calculée sur le PV — c'est ce qui rentre vraiment dans votre poche.",
+        body: "La formule inverse, comptablement correcte : prix de vente = coût ÷ (1 − marge/100). Pour 100 € de coût et 23,08 % de marge nette cible, le PV = 100 ÷ 0,7692 = 130 €. La marge est calculée sur le PV, c'est ce qui rentre vraiment dans votre poche.",
       },
       {
         heading: '3. Conversion coefficient ↔ marge nette',
-        body: "Marge nette = (PV − coût) / PV × 100. Pour un coefficient de 1,30, marge = (1,30 − 1) / 1,30 = 23,08 %. Inversement, coefficient = 1 / (1 − marge/100). Une marge de 30 % correspond à un coefficient de 1,43 — pas de 1,30 comme on le croit souvent.",
+        body: "Marge nette = (PV − coût) / PV × 100. Pour un coefficient de 1,30, marge = (1,30 − 1) / 1,30 = 23,08 %. Inversement, coefficient = 1 / (1 − marge/100). Une marge de 30 % correspond à un coefficient de 1,43, pas de 1,30 comme on le croit souvent.",
       },
       {
         heading: '4. Verdict de rentabilité (seuil 14,5 %)',

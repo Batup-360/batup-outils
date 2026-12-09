@@ -24,7 +24,7 @@ export const primeAncienneteCopy = {
   methodology: {
     title: "Comment on calcule la prime d'ancienneté CCN bâtiment",
     intro:
-      "Important : les conventions collectives NATIONALES du bâtiment (ouvriers IDCC 1596/1597, ETAM IDCC 2609) ne prévoient pas de prime d'ancienneté monétaire obligatoire — elles reconnaissent l'ancienneté par des jours de congés supplémentaires. Une prime en pourcentage résulte d'un accord régional, d'un accord d'entreprise ou du contrat de travail. Le barème utilisé ici est un exemple courant, à ajuster selon le texte qui vous est applicable.",
+      "Important : les conventions collectives NATIONALES du bâtiment (ouvriers IDCC 1596/1597, ETAM IDCC 2609) ne prévoient pas de prime d'ancienneté monétaire obligatoire, elles reconnaissent l'ancienneté par des jours de congés supplémentaires. Une prime en pourcentage résulte d'un accord régional, d'un accord d'entreprise ou du contrat de travail. Le barème utilisé ici est un exemple courant, à ajuster selon le texte qui vous est applicable.",
     blocks: [
       {
         heading: '1. Barème ouvriers (CCN art. 6.2) : 3 / 6 / 9 / 12 / 15 %',
@@ -36,11 +36,11 @@ export const primeAncienneteCopy = {
       },
       {
         heading: '3. Assiette : salaire minimum conventionnel, pas le brut réel',
-        body: "Légalement, la prime se calcule sur le salaire minimum conventionnel de la classification (Niveau-Position), pas sur le brut réel négocié. Si l'ouvrier est payé au-dessus du minimum, la prime se calcule sur le minimum — le reste constitue de la « rémunération libre ». Dans l'outil, par simplification, on utilise le brut saisi : si vous souhaitez l'estimation légale stricte, saisissez le minimum conventionnel de la classification. La prime est ensuite ajoutée au brut, soumise aux mêmes cotisations sociales et imposable au titre de l'IR.",
+        body: "Légalement, la prime se calcule sur le salaire minimum conventionnel de la classification (Niveau-Position), pas sur le brut réel négocié. Si l'ouvrier est payé au-dessus du minimum, la prime se calcule sur le minimum, le reste constitue de la « rémunération libre ». Dans l'outil, par simplification, on utilise le brut saisi : si vous souhaitez l'estimation légale stricte, saisissez le minimum conventionnel de la classification. La prime est ensuite ajoutée au brut, soumise aux mêmes cotisations sociales et imposable au titre de l'IR.",
       },
       {
         heading: '4. Coût employeur : prime × 1,42 environ',
-        body: "Côté employeur, la prime d'ancienneté n'est pas neutre : elle augmente le brut, donc déclenche des charges patronales supplémentaires (URSSAF, retraite, prévoyance, CIBTP, accident du travail). Avec un taux global de charges patronales BTP autour de 42 %, chaque euro de prime versé au salarié coûte environ 1,42 € à l'entreprise — à intégrer dans le coût horaire chargé et la marge de chaque chantier.",
+        body: "Côté employeur, la prime d'ancienneté n'est pas neutre : elle augmente le brut, donc déclenche des charges patronales supplémentaires (URSSAF, retraite, prévoyance, CIBTP, accident du travail). Avec un taux global de charges patronales BTP autour de 42 %, chaque euro de prime versé au salarié coûte environ 1,42 € à l'entreprise, à intégrer dans le coût horaire chargé et la marge de chaque chantier.",
       },
       {
         heading: '5. Cadres bâtiment : pas de barème conventionnel',

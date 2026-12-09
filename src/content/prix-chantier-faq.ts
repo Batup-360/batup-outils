@@ -24,7 +24,7 @@ export const prixChantierFAQ: FAQItem[] = [
   {
     question: 'Quelle marge viser pour qu’un chantier soit rentable ?',
     answer:
-      "Une marge nette de 20 à 35 % est une zone saine. En dessous de 15 %, la rentabilité est fragile : le moindre aléa fait basculer en perte. Au-dessus de 40 %, vous risquez de perdre l'appel d'offres. Attention : la marge nette moyenne du secteur n'est que de 1 à 3 % du chiffre d'affaires — beaucoup d'artisans croient gagner 30 % et n'en gardent que 8.",
+      "Une marge nette de 20 à 35 % est une zone saine. En dessous de 15 %, la rentabilité est fragile : le moindre aléa fait basculer en perte. Au-dessus de 40 %, vous risquez de perdre l'appel d'offres. Attention : la marge nette moyenne du secteur n'est que de 1 à 3 % du chiffre d'affaires, beaucoup d'artisans croient gagner 30 % et n'en gardent que 8.",
   },
   {
     question: 'Comment intégrer les aléas de chantier dans le devis ?',
@@ -39,6 +39,6 @@ export const prixChantierFAQ: FAQItem[] = [
   {
     question: 'Comment chiffrer plus vite et sans erreur ses chantiers ?',
     answer:
-      "En sortant d'Excel, source d'oublis et d'erreurs dès qu'on gère plusieurs chantiers. Batup calcule le déboursé sec à partir de vos coûts réels, applique vos coefficients et marges, et génère un devis complet et conforme en quelques minutes — avec la marge visible avant l'envoi. Essai gratuit, sans carte bancaire.",
+      "En sortant d'Excel, source d'oublis et d'erreurs dès qu'on gère plusieurs chantiers. Batup calcule le déboursé sec à partir de vos coûts réels, applique vos coefficients et marges, et génère un devis complet et conforme en quelques minutes, avec la marge visible avant l'envoi. Essai gratuit, sans carte bancaire.",
   },
 ];

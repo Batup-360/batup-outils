@@ -9,7 +9,7 @@ export const primeAncienneteFAQ: FAQItem[] = [
   {
     question: 'Comment calculer la prime d’ancienneté d’un salarié du BTP ?',
     answer:
-      "Quand une prime existe (accord régional ou d'entreprise), on applique un taux croissant avec l'ancienneté à une base de calcul — généralement le salaire minimum conventionnel de la catégorie, pas le salaire réel. Exemple avec un barème de 3 % : 3 % × salaire de référence = prime mensuelle. Le calculateur applique un barème par paliers et chiffre aussi le coût employeur chargé.",
+      "Quand une prime existe (accord régional ou d'entreprise), on applique un taux croissant avec l'ancienneté à une base de calcul, généralement le salaire minimum conventionnel de la catégorie, pas le salaire réel. Exemple avec un barème de 3 % : 3 % × salaire de référence = prime mensuelle. Le calculateur applique un barème par paliers et chiffre aussi le coût employeur chargé.",
   },
   {
     question: 'Quelle base de calcul pour la prime d’ancienneté ?',

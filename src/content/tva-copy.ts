@@ -6,7 +6,7 @@ export const tvaCopy = {
     canonicalPath: '/calculateur-tva',
   },
   webApplication: {
-    name: 'Calcul TVA — calculatrice HT ↔ TTC',
+    name: 'Calcul TVA, calculatrice HT ↔ TTC',
     description:
       "Calculatrice de TVA gratuite qui convertit un montant hors taxes en toutes taxes comprises et inversement, pour n'importe quel taux (20 %, 10 %, 5,5 %, 2,1 % ou taux personnalisé), et affiche le montant de TVA correspondant.",
   },

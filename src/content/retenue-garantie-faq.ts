@@ -19,12 +19,12 @@ export const retenueGarantieFAQ: FAQItem[] = [
   {
     question: 'Que se passe-t-il si des réserves ont été émises ?',
     answer:
-      "Si la réception est prononcée avec réserves, la retenue reste bloquée jusqu'à la levée écrite de toutes les réserves. Une fois les réserves levées, un nouveau délai d'un an démarre — ou la libération devient immédiate si plus d'un an s'est écoulé depuis la réception initiale. Conservez précieusement les courriers de levée de réserves : ils déclenchent l'obligation de libération. Sans ce document, le client peut indéfiniment retarder le paiement.",
+      "Si la réception est prononcée avec réserves, la retenue reste bloquée jusqu'à la levée écrite de toutes les réserves. Une fois les réserves levées, un nouveau délai d'un an démarre, ou la libération devient immédiate si plus d'un an s'est écoulé depuis la réception initiale. Conservez précieusement les courriers de levée de réserves : ils déclenchent l'obligation de libération. Sans ce document, le client peut indéfiniment retarder le paiement.",
   },
   {
     question: 'Comment fonctionne la caution bancaire en substitution ?',
     answer:
-      "L'entrepreneur a le droit, sans accord préalable du client, de remplacer la retenue par une caution personnelle et solidaire émise par un établissement bancaire ou un organisme de cautionnement agréé (CGI, BTP Banque, SACAM). Le client est légalement obligé d'accepter cette caution et de verser 100 % du marché. Coût annuel : 1 à 3 % du montant garanti selon votre dossier. C'est un excellent levier de trésorerie sur les chantiers importants : le coût de la caution est en général très inférieur au coût d'opportunité de 5 % immobilisé pendant un an.",
+      "L'entrepreneur a le droit, sans accord préalable du client, de remplacer la retenue par une caution personnelle et solidaire émise par un établissement bancaire ou un organisme de cautionnement agréé (CGI, BTP Banque, SACAM). Le client est légalement obligé d'accepter cette caution et de verser 100 % du marché. Coût annuel : 1 à 3 % du montant garanti selon votre dossier. C'est une vraie bouffée de trésorerie sur les chantiers importants : le coût de la caution est en général très inférieur au coût d'opportunité de 5 % immobilisé pendant un an.",
   },
   {
     question: 'Quels sont les marchés concernés par la retenue de 5 % ?',

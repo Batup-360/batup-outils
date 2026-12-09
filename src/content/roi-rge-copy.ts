@@ -22,11 +22,11 @@ export const roiRgeCopy = {
   methodology: {
     title: 'Comment on calcule la rentabilité de votre certification RGE',
     intro:
-      "Le label RGE (Reconnu Garant de l'Environnement) est requis pour que vos clients bénéficient des aides publiques à la rénovation énergétique : MaPrimeRénov, CEE (Certificats d'Économies d'Énergie), éco-PTZ. Sans RGE, vos clients perdent l'accès à ces aides — et donc beaucoup d'entre eux vont voir un concurrent qualifié. Notre calculateur isole 4 postes pour répondre à la vraie question : est-ce rentable pour VOUS, à votre volume actuel ?",
+      "Le label RGE (Reconnu Garant de l'Environnement) est requis pour que vos clients bénéficient des aides publiques à la rénovation énergétique : MaPrimeRénov, CEE (Certificats d'Économies d'Énergie), éco-PTZ. Sans RGE, vos clients perdent l'accès à ces aides, et donc beaucoup d'entre eux vont voir un concurrent qualifié. Notre calculateur isole 4 postes pour répondre à la vraie question : est-ce rentable pour VOUS, à votre volume actuel ?",
     blocks: [
       {
         heading: '1. Le coût total initial : audit + dossier + formation FEEBat',
-        body: "Une qualification QualibatRGE (la plus courante pour le bâti) coûte en moyenne 1 200 € la première année (audit sur site, instruction du dossier, frais d'admission). À cela s'ajoute la formation FEEBat obligatoire : 21 heures réparties sur 3 jours (module RENOVE pour les corps d'état liés à l'enveloppe et aux équipements). À 50 €/h de coût d'opportunité (heures non facturées), comptez ~1 050 € de temps perdu — soit un investissement initial total autour de 2 250 €.",
+        body: "Une qualification QualibatRGE (la plus courante pour le bâti) coûte en moyenne 1 200 € la première année (audit sur site, instruction du dossier, frais d'admission). À cela s'ajoute la formation FEEBat obligatoire : 21 heures réparties sur 3 jours (module RENOVE pour les corps d'état liés à l'enveloppe et aux équipements). À 50 €/h de coût d'opportunité (heures non facturées), comptez ~1 050 € de temps perdu, soit un investissement initial total autour de 2 250 €.",
       },
       {
         heading: '2. Les coûts récurrents annuels : maintien et contrôles',
@@ -38,7 +38,7 @@ export const roiRgeCopy = {
       },
       {
         heading: '4. Break-even et ROI sur 3 ans',
-        body: "Le break-even est le nombre de chantiers RGE qu'il vous faut décrocher pour amortir l'investissement initial année 1. Si votre marge par chantier est de 1 840 €, vous devez décrocher 2 chantiers RGE supplémentaires la première année pour amortir 2 250 € d'investissement. Le ROI sur 3 ans est plus pertinent que celui de l'année 1, car l'investissement initial s'amortit sur la durée — d'où l'intérêt de raisonner sur un horizon glissant de 3 ans.",
+        body: "Le break-even est le nombre de chantiers RGE qu'il vous faut décrocher pour amortir l'investissement initial année 1. Si votre marge par chantier est de 1 840 €, vous devez décrocher 2 chantiers RGE supplémentaires la première année pour amortir 2 250 € d'investissement. Le ROI sur 3 ans est plus pertinent que celui de l'année 1, car l'investissement initial s'amortit sur la durée, d'où l'intérêt de raisonner sur un horizon glissant de 3 ans.",
       },
     ],
   },

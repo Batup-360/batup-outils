@@ -17,7 +17,7 @@ export const tauxHoraireCopy = {
   ctaBanner: {
     title: 'Votre taux horaire ne fait pas tout',
     subtitle:
-      'Charges réelles, marge par chantier, devis sans surprise. Avec Batup, vous pilotez toute votre rentabilité en temps réel — pas juste un calcul ponctuel.',
+      'Charges réelles, marge par chantier, devis sans surprise. Avec Batup, vous pilotez toute votre rentabilité en temps réel, pas juste un calcul ponctuel.',
   },
   methodology: {
     title: 'Comment on calcule votre taux horaire',

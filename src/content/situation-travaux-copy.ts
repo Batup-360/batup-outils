@@ -34,7 +34,7 @@ export const situationTravauxCopy = {
       },
       {
         heading: '3. La TVA suit le taux du marché et se calcule sur le HT avant retenue',
-        body: "Le taux de TVA applicable à chaque situation est celui du marché global : 20 % en construction neuve, 10 % en rénovation logement de plus de 2 ans, 5,5 % pour les travaux d'amélioration énergétique éligibles. Vous ne pouvez pas changer de taux de TVA en cours de marché, sauf modification réglementaire ou nouvelle attestation client. La TVA se calcule sur la situation brute HT, puis la retenue de garantie de 5 % s'applique sur le TTC obtenu — ordre conforme à la Loi 71-584.",
+        body: "Le taux de TVA applicable à chaque situation est celui du marché global : 20 % en construction neuve, 10 % en rénovation logement de plus de 2 ans, 5,5 % pour les travaux d'amélioration énergétique éligibles. Vous ne pouvez pas changer de taux de TVA en cours de marché, sauf modification réglementaire ou nouvelle attestation client. La TVA se calcule sur la situation brute HT, puis la retenue de garantie de 5 % s'applique sur le TTC obtenu, ordre conforme à la Loi 71-584.",
       },
       {
         heading: "4. Les acomptes déjà encaissés viennent en déduction du net à percevoir",

@@ -17,7 +17,7 @@ export const coutSalarieCopy = {
   ctaBanner: {
     title: 'Le coût horaire chargé devrait être dans chaque devis',
     subtitle:
-      "Batup réintègre automatiquement le coût horaire chargé de chaque salarié dans la rentabilité de chaque chantier. Vous voyez en temps réel quelle main d'œuvre tire vos marges — et quel devis va casser votre rentabilité.",
+      "Batup réintègre automatiquement le coût horaire chargé de chaque salarié dans la rentabilité de chaque chantier. Vous voyez en temps réel quelle main d'œuvre tire vos marges, et quel devis va casser votre rentabilité.",
   },
   methodology: {
     title: 'Comment on calcule le coût total d’un salarié BTP',

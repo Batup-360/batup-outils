@@ -14,7 +14,7 @@ export const revisionPrixIndexBTFAQ: FAQItem[] = [
   {
     question: 'Pourquoi une partie fixe de 12,5 % dans la formule ?',
     answer:
-      "Pour les marchés publics de plus de 3 mois, la réglementation impose une partie fixe non révisable d'au moins 12,5 % du prix : l'entreprise assume une part du risque, seule la fraction variable suit l'index. Sans partie fixe, la formule se réduirait à P₀ × BTₙ/BT₀ — c'est l'approche courante en marché privé, où la clause est librement négociée.",
+      "Pour les marchés publics de plus de 3 mois, la réglementation impose une partie fixe non révisable d'au moins 12,5 % du prix : l'entreprise assume une part du risque, seule la fraction variable suit l'index. Sans partie fixe, la formule se réduirait à P₀ × BTₙ/BT₀, c'est l'approche courante en marché privé, où la clause est librement négociée.",
   },
   {
     question: 'Qu’est-ce que l’index BT01 et à quoi sert-il ?',

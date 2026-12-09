@@ -24,7 +24,7 @@ export const grilleSalairesFAQ: FAQItem[] = [
   {
     question: 'Quel est le salaire minimum d’un cadre du bâtiment ?',
     answer:
-      "La grille nationale des cadres (IDCC 2420, avenant n° 78, au 1er février 2026) va de 2 356 € brut/mois (coefficient 60) à 5 472 € (coefficient 162). Attention : cette grille est en base 39 h (169 h/mois), contre 35 h pour les ouvriers et ETAM — les montants ne se comparent donc pas directement.",
+      "La grille nationale des cadres (IDCC 2420, avenant n° 78, au 1er février 2026) va de 2 356 € brut/mois (coefficient 60) à 5 472 € (coefficient 162). Attention : cette grille est en base 39 h (169 h/mois), contre 35 h pour les ouvriers et ETAM, les montants ne se comparent donc pas directement.",
   },
   {
     question: 'Le minimum conventionnel peut-il être inférieur au SMIC ?',

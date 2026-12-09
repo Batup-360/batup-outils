@@ -26,7 +26,7 @@ export const grilleSalairesCopy = {
     blocks: [
       {
         heading: '1. Identifier la catégorie',
-        body: "Trois grilles distinctes : les ouvriers (niveaux I à IV, coefficients 150 à 270), les ETAM — employés, techniciens et agents de maîtrise (niveaux A à H), et les cadres (coefficients 60 à 162). Chaque catégorie relève d'une convention collective (IDCC) différente.",
+        body: "Trois grilles distinctes : les ouvriers (niveaux I à IV, coefficients 150 à 270), les ETAM, employés, techniciens et agents de maîtrise (niveaux A à H), et les cadres (coefficients 60 à 162). Chaque catégorie relève d'une convention collective (IDCC) différente.",
       },
       {
         heading: '2. Régional pour ouvriers et ETAM, national pour les cadres',

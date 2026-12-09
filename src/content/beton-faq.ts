@@ -14,7 +14,7 @@ export const betonFAQ: FAQItem[] = [
   {
     question: 'Comment calculer le volume de béton d’une dalle ?',
     answer:
-      "Multipliez la longueur par la largeur par l'épaisseur, en mètres. Pour une dalle de 5 m × 4 m et 12 cm d'épaisseur : 5 × 4 × 0,12 = 2,4 m³. Pensez à convertir l'épaisseur de cm en m (12 cm = 0,12 m) — le calculateur le fait pour vous : saisissez l'épaisseur en centimètres et ajoutez 10 % de marge de sécurité.",
+      "Multipliez la longueur par la largeur par l'épaisseur, en mètres. Pour une dalle de 5 m × 4 m et 12 cm d'épaisseur : 5 × 4 × 0,12 = 2,4 m³. Pensez à convertir l'épaisseur de cm en m (12 cm = 0,12 m), le calculateur le fait pour vous : saisissez l'épaisseur en centimètres et ajoutez 10 % de marge de sécurité.",
   },
   {
     question: 'Comment calculer le volume de béton d’un poteau rond ?',
@@ -44,6 +44,6 @@ export const betonFAQ: FAQItem[] = [
   {
     question: 'Vaut-il mieux faire son béton ou le commander en toupie ?',
     answer:
-      "En dessous de 0,5 m³, le béton fait à la bétonnière reste rentable. Entre 0,5 et 1 m³, c'est selon le temps disponible. Au-delà de 1 m³, la livraison en toupie (béton prêt à l'emploi, environ 120 à 160 €/m³ HT) devient souvent plus économique une fois la main-d'œuvre comptée, et garantit un béton régulier et normalisé — un vrai gage de conformité pour un ouvrage porteur.",
+      "En dessous de 0,5 m³, le béton fait à la bétonnière reste rentable. Entre 0,5 et 1 m³, c'est selon le temps disponible. Au-delà de 1 m³, la livraison en toupie (béton prêt à l'emploi, environ 120 à 160 €/m³ HT) devient souvent plus économique une fois la main-d'œuvre comptée, et garantit un béton régulier et normalisé, un vrai gage de conformité pour un ouvrage porteur.",
   },
 ];
