@@ -168,6 +168,7 @@ const TOOL_ASTUCE: Record<string, AstuceKey> = {
   'calculateur-situation-travaux': 'cash',
   'calculateur-dgd-decompte-general-definitif': 'cash',
   'calculateur-retenue-de-garantie': 'cash',
+  'calculateur-penalites-de-retard': 'cash',
   'calculateur-revision-prix-index-bt': 'cash',
   // Assurances & certification
   'simulateur-decennale-btp': 'assurance',
