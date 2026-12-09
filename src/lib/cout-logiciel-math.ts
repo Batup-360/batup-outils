@@ -101,6 +101,9 @@ export function coutsLogiciels({ bureau, terrain }: Equipe): Cout[] {
       'obat',
       'Obat',
       solo ? [une(obat.pro)] : [une(obat.croissance), fois(obat.licence, n - 1)],
+      solo
+        ? 'Prix de l’onglet « Artisan seul » de la page. Les micro-entreprises non assujetties à la TVA y ont un tarif inférieur.'
+        : 'Prix de l’onglet « TPE / PME » de la page de l’éditeur.',
     ),
     cout(
       'tolteck',
