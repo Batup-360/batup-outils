@@ -21,6 +21,7 @@ What already exists — check here before building to avoid duplicates. Slug = U
 | [`calculateur-prix-chantier-btp`](https://outils.batup.fr/calculateur-prix-chantier-btp) | B | Prix de vente d'un chantier : déboursé sec + frais généraux + marge |
 | [`calculateur-marge-nette-coefficient-btp`](https://outils.batup.fr/calculateur-marge-nette-coefficient-btp) | B | Conversion coefficient ↔ marge nette + prix de vente correspondant |
 | [`calculateur-revision-prix-index-bt`](https://outils.batup.fr/calculateur-revision-prix-index-bt) | B | Coefficient de révision CCAG-Travaux via les index BT (INSEE) |
+| [`calculateur-cout-logiciel-devis-btp`](https://outils.batup.fr/calculateur-cout-logiciel-devis-btp) | B | Coût mensuel/annuel d'un logiciel de devis BTP pour 1 à 30 personnes. Prix concurrents sourcés et datés dans `src/lib/logiciels-tarifs.ts` (à relever périodiquement) |
 
 ### Paie & RH
 | slug | eng | what it does |

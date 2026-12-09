@@ -49,6 +49,8 @@ import { retenueGarantieCopy } from '@/content/retenue-garantie-copy';
 import { retenueGarantieFAQ } from '@/content/retenue-garantie-faq';
 import { penalitesRetardCopy } from '@/content/penalites-retard-copy';
 import { penalitesRetardFAQ } from '@/content/penalites-retard-faq';
+import { coutLogicielCopy } from '@/content/cout-logiciel-copy';
+import { coutLogicielFAQ } from '@/content/cout-logiciel-faq';
 import { decennaleCopy } from '@/content/decennale-copy';
 import { decennaleFAQ } from '@/content/decennale-faq';
 import { rcProCopy } from '@/content/rc-pro-copy';
@@ -162,6 +164,7 @@ export const SEO_ROUTES: SeoRoute[] = [
   toRoute(tauxHoraireCopy, tauxHoraireFAQ, 'Calculateur de taux horaire BTP'),
   toRoute(prixChantierCopy, prixChantierFAQ, 'Calculateur de prix de chantier BTP'),
   toRoute(margeNetteCopy, margeNetteFAQ, 'Calculateur de marge nette et coefficient BTP'),
+  toRoute(coutLogicielCopy, coutLogicielFAQ, 'Coût d’un logiciel de devis BTP'),
   toRoute(
     revisionPrixIndexBTCopy,
     revisionPrixIndexBTFAQ,
@@ -242,6 +245,11 @@ export const SEO_ROUTE_BY_PATH: Record<string, SeoRoute> = Object.fromEntries(
  * relevant siblings to deepen internal linking and keep users on-site.
  */
 export const RELATED_TOOLS: Record<string, string[]> = {
+  '/calculateur-cout-logiciel-devis-btp': [
+    '/calculateur-taux-horaire-btp',
+    '/calculateur-cout-salarie-btp',
+    '/verificateur-mentions-obligatoires-facture-devis-btp',
+  ],
   '/calculateur-taux-horaire-btp': [
     '/calculateur-prix-chantier-btp',
     '/calculateur-marge-nette-coefficient-btp',
@@ -474,6 +482,7 @@ export const TOOL_CATEGORIES: { label: string; paths: string[] }[] = [
       '/calculateur-prix-chantier-btp',
       '/calculateur-marge-nette-coefficient-btp',
       '/calculateur-revision-prix-index-bt',
+      '/calculateur-cout-logiciel-devis-btp',
     ],
   },
   {
@@ -596,6 +605,9 @@ const METIER_PAYSAGISTE = page('/logiciel-paysagiste', 'Logiciel paysagiste : de
 
 /** Articles et pages de www.batup.fr à lire après l'outil (liens dans le HTML prérendu et dans l'appli). */
 export const BLOG_LINKS: Record<string, BlogLink[]> = {
+  '/calculateur-cout-logiciel-devis-btp': [
+    { href: `${WWW}/tarifs-logiciel-btp`, label: 'Tarifs Batup : le détail des formules' },
+  ],
   '/calculateur-penalites-de-retard': [
     {
       href: `${WWW}/logiciel-devis-facture-batiment`,
