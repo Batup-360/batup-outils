@@ -37,6 +37,7 @@ const EMBEDS: Record<string, ComponentType> = {
   'calculateur-situation-travaux': lazyCalc(() => import('@/components/SituationTravauxCalculator'), 'SituationTravauxCalculator'),
   'calculateur-dgd-decompte-general-definitif': lazyCalc(() => import('@/components/DGDCalculator'), 'DGDCalculator'),
   'calculateur-retenue-de-garantie': lazyCalc(() => import('@/components/RetenueGarantieCalculator'), 'RetenueGarantieCalculator'),
+  'calculateur-penalites-de-retard': lazyCalc(() => import('@/components/PenalitesRetardCalculator'), 'PenalitesRetardCalculator'),
   'simulateur-decennale-btp': lazyCalc(() => import('@/components/DecennaleSimulator'), 'DecennaleSimulator'),
   'simulateur-rc-pro-btp': lazyCalc(() => import('@/components/RcProSimulator'), 'RcProSimulator'),
   'calculateur-roi-certification-rge': lazyCalc(() => import('@/components/RoiRgeCalculator'), 'RoiRgeCalculator'),

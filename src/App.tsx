@@ -48,6 +48,7 @@ const CalculateurDGD = lazy(() => import('./pages/calculateur-dgd'));
 const CalculateurRetenueGarantie = lazy(
   () => import('./pages/calculateur-retenue-garantie')
 );
+const CalculateurPenalitesRetard = lazy(() => import('./pages/calculateur-penalites-retard'));
 const SimulateurDecennale = lazy(() => import('./pages/simulateur-decennale'));
 const SimulateurRcPro = lazy(() => import('./pages/simulateur-rc-pro'));
 const CalculateurRoiRge = lazy(() => import('./pages/calculateur-roi-rge'));
@@ -222,6 +223,7 @@ export default function App() {
           component={CalculateurDGD}
         />
         <Route path="/calculateur-retenue-de-garantie" component={CalculateurRetenueGarantie} />
+        <Route path="/calculateur-penalites-de-retard" component={CalculateurPenalitesRetard} />
         <Route path="/simulateur-decennale-btp" component={SimulateurDecennale} />
         <Route path="/simulateur-rc-pro-btp" component={SimulateurRcPro} />
         <Route path="/calculateur-roi-certification-rge" component={CalculateurRoiRge} />

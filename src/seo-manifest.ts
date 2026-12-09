@@ -47,6 +47,8 @@ import { dgdCopy } from '@/content/dgd-copy';
 import { dgdFAQ } from '@/content/dgd-faq';
 import { retenueGarantieCopy } from '@/content/retenue-garantie-copy';
 import { retenueGarantieFAQ } from '@/content/retenue-garantie-faq';
+import { penalitesRetardCopy } from '@/content/penalites-retard-copy';
+import { penalitesRetardFAQ } from '@/content/penalites-retard-faq';
 import { decennaleCopy } from '@/content/decennale-copy';
 import { decennaleFAQ } from '@/content/decennale-faq';
 import { rcProCopy } from '@/content/rc-pro-copy';
@@ -199,6 +201,7 @@ export const SEO_ROUTES: SeoRoute[] = [
   toRoute(situationTravauxCopy, situationTravauxFAQ, 'Calculateur de situation de travaux'),
   toRoute(dgdCopy, dgdFAQ, 'Calculateur DGD (décompte général définitif)'),
   toRoute(retenueGarantieCopy, retenueGarantieFAQ, 'Calculateur de retenue de garantie'),
+  toRoute(penalitesRetardCopy, penalitesRetardFAQ, 'Calculateur de pénalités de retard'),
   toRoute(decennaleCopy, decennaleFAQ, 'Simulateur garantie décennale BTP'),
   toRoute(rcProCopy, rcProFAQ, 'Simulateur RC Pro BTP'),
   toRoute(roiRgeCopy, roiRgeFAQ, 'Calculateur ROI certification RGE'),
@@ -320,6 +323,11 @@ export const RELATED_TOOLS: Record<string, string[]> = {
     '/calculateur-situation-travaux',
     '/calculateur-dgd-decompte-general-definitif',
     '/calculateur-prix-chantier-btp',
+  ],
+  '/calculateur-penalites-de-retard': [
+    '/verificateur-mentions-obligatoires-facture-devis-btp',
+    '/calculateur-retenue-de-garantie',
+    '/calculateur-situation-travaux',
   ],
   '/simulateur-decennale-btp': [
     '/simulateur-rc-pro-btp',
@@ -496,6 +504,7 @@ export const TOOL_CATEGORIES: { label: string; paths: string[] }[] = [
       '/calculateur-situation-travaux',
       '/calculateur-dgd-decompte-general-definitif',
       '/calculateur-retenue-de-garantie',
+      '/calculateur-penalites-de-retard',
     ],
   },
   {
@@ -587,6 +596,12 @@ const METIER_PAYSAGISTE = page('/logiciel-paysagiste', 'Logiciel paysagiste : de
 
 /** Articles et pages de www.batup.fr à lire après l'outil (liens dans le HTML prérendu et dans l'appli). */
 export const BLOG_LINKS: Record<string, BlogLink[]> = {
+  '/calculateur-penalites-de-retard': [
+    {
+      href: `${WWW}/logiciel-devis-facture-batiment`,
+      label: 'Relances, pénalités et mise en demeure automatiques dans Batup',
+    },
+  ],
   '/calculateur-retenue-de-garantie': [
     {
       href: `${WWW}/blog/retenue-garantie-btp-recuperer-5-pourcent`,
