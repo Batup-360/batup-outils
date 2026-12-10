@@ -8,6 +8,7 @@ export const EMBED_SLUGS: readonly string[] = [
   'calculateur-taux-horaire-btp',
   'calculateur-prix-chantier-btp',
   'calculateur-marge-nette-coefficient-btp',
+  'calculateur-cout-logiciel-devis-btp',
   'calculateur-revision-prix-index-bt',
   'calculateur-heures-supplementaires-btp',
   'calculateur-cout-salarie-btp',
