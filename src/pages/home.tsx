@@ -48,6 +48,7 @@ import { TopBanner } from '@/components/TopBanner';
 import { PublicFooter } from '@/components/PublicFooter';
 import { SEOHead } from '@/lib/seo-head';
 import { siteOrigin } from '@/lib/urls';
+import { HOME_DESCRIPTION, HOME_TITLE } from '@/lib/tool-catalog';
 import { METIERS } from '@/lib/salaires-metiers-btp';
 import { REGIONS } from '@/lib/grille-salaires-btp';
 
@@ -562,7 +563,7 @@ const TOOLS: Tool[] = [
 ];
 
 // Fiches salaires (métiers + régions) : cherchables mais hors grille par défaut
-// (n'apparaissent que sur une recherche, pour ne pas noyer les 42 outils).
+// (n'apparaissent que sur une recherche, pour ne pas noyer la grille des outils).
 const FICHES: Tool[] = [
   ...METIERS.map((m): Tool => ({
     href: `/salaire-${m.slug}`,
@@ -639,8 +640,8 @@ export default function Home() {
   return (
     <div className="flex min-h-screen flex-col" style={{ backgroundColor: '#f5f5ff' }}>
       <SEOHead
-        title="Outils BTP gratuits 2026 : 42 calculateurs | Batup"
-        description="42 calculateurs gratuits pour artisans et PME du BTP : devis, taux horaire, marge, TVA, béton, métré, paie, charges, salaires, décennale. Sans inscription."
+        title={HOME_TITLE}
+        description={HOME_DESCRIPTION}
         canonicalUrl={`${base}/`}
       />
       <TopBanner />
