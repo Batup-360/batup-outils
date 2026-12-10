@@ -155,7 +155,6 @@ This one line drives the prerendered SEO page, the `/embed/calculateur-foo` shel
 
 ### 9. Home grid — `src/pages/home.tsx`
 Add a `Tool` to `TOOLS` (`href`, `icon` from lucide, `title`, `description`, `type`, `theme`, `popularity`).
-Also add the path to its theme in `TOOL_CATEGORIES` (`src/lib/tool-catalog.ts`): it drives the prerendered catalog and the tool count shown everywhere (home title/description, nav, footer). `src/lib/tool-catalog.test.ts` fails if `TOOLS` and the catalog differ. Never write the number of tools by hand.
 
 ### 10. Sitemap — automatique
 `scripts/prerender.ts` génère `dist/sitemap.xml` depuis `SEO_ROUTES` + les routes programmatiques. Rien à éditer (il n'y a plus de `public/sitemap.xml`).
