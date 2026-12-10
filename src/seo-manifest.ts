@@ -469,87 +469,9 @@ export const RELATED_TOOLS: Record<string, string[]> = {
   ],
 };
 
-/**
- * Catégories des outils (mêmes thèmes que la grille de l'accueil). Sert au
- * prérendu de l'accueil et du hub de liens internes : un vrai lien par outil,
- * groupé par thème, lisible sans JavaScript.
- */
-export const TOOL_CATEGORIES: { label: string; paths: string[] }[] = [
-  {
-    label: 'Pricing & marge',
-    paths: [
-      '/calculateur-taux-horaire-btp',
-      '/calculateur-prix-chantier-btp',
-      '/calculateur-marge-nette-coefficient-btp',
-      '/calculateur-revision-prix-index-bt',
-      '/calculateur-cout-logiciel-devis-btp',
-    ],
-  },
-  {
-    label: 'Paie & RH',
-    paths: [
-      '/calculateur-heures-supplementaires-btp',
-      '/calculateur-cout-salarie-btp',
-      '/calculateur-jours-intemperies-cibtp',
-      '/calculateur-prime-anciennete-ccn-batiment',
-      '/grille-salaires-minima-batiment',
-    ],
-  },
-  {
-    label: 'Fiscal & légal',
-    paths: [
-      '/calculateur-tva',
-      '/calculateur-tva-autoliquidation-btp',
-      '/generateur-mention-tva-facture-btp',
-      '/generateur-attestation-tva',
-      '/calculateur-charges-sociales-artisan-btp',
-      '/comparateur-statut-juridique-artisan-btp',
-      '/verificateur-mentions-obligatoires-facture-devis-btp',
-    ],
-  },
-  {
-    label: 'Trésorerie & marchés',
-    paths: [
-      '/calculateur-situation-travaux',
-      '/calculateur-dgd-decompte-general-definitif',
-      '/calculateur-retenue-de-garantie',
-      '/calculateur-penalites-de-retard',
-    ],
-  },
-  {
-    label: 'Assurances & aides',
-    paths: [
-      '/simulateur-decennale-btp',
-      '/simulateur-rc-pro-btp',
-      '/calculateur-roi-certification-rge',
-    ],
-  },
-  {
-    label: 'Métré & quantités',
-    paths: [
-      '/calculateur-beton',
-      '/calculateur-surface',
-      '/calculateur-volume',
-      '/calculateur-escalier',
-      '/calculateur-mortier',
-      '/calculateur-chape',
-      '/calculateur-pente-toiture',
-      '/calculateur-papier-peint',
-      '/calculateur-parpaings',
-      '/calculateur-briques',
-      '/calculateur-placo',
-      '/calculateur-carrelage',
-      '/calculateur-parquet',
-      '/calculateur-terrasse',
-      '/calculateur-isolant',
-      '/calculateur-peinture',
-      '/calculateur-consommation-materiaux',
-      '/calculateur-tuiles',
-      '/calculateur-gravier-sable',
-      '/calculateur-enduit-facade',
-    ],
-  },
-];
+// Catégories des outils : déplacées dans src/lib/tool-catalog.ts (module léger, sans
+// contenu, importable par la barre de navigation pour le nombre d'outils).
+export { TOOL_CATEGORIES } from './lib/tool-catalog';
 
 export interface BlogLink {
   href: string;
