@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, Input, Label, Button, LiveRes
 import { StickyResultBar } from './StickyResultBar';
 import { GatedReveal } from './GatedReveal';
 import { useEmailGate } from '@/lib/email-gate-context';
-import { useEmbedded } from '@/lib/embed-context';
+import { useEmbedded, useEmbedMode } from '@/lib/embed-context';
 import { useSignupHref } from '@/lib/utm';
 
 const TOOL_SLUG = 'simulateur-rc-pro-btp';
@@ -186,6 +186,8 @@ export function RcProSimulator() {
   const { unlocked } = useEmailGate();
   const uid = useId();
   const embedded = useEmbedded();
+  // Site tiers : « sans publicité », pas de lien courtier sponsorisé.
+  const siteEmbed = useEmbedMode() === 'site';
 
   const update = <K extends keyof Inputs>(key: K, value: Inputs[K]) => {
     setInputs((prev) => ({ ...prev, [key]: value }));
@@ -417,12 +419,14 @@ export function RcProSimulator() {
               ) : null}
 
               <div className="pt-2">
-                <a href={ctaBrokerHref} target="_blank" rel="sponsored noopener noreferrer" data-testid="cta-broker">
-                  <Button className="h-11 w-full rounded-full">
-                    Comparez 3 devis RC Pro gratuits
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </a>
+                {!siteEmbed && (
+                  <a href={ctaBrokerHref} target="_blank" rel="sponsored noopener noreferrer" data-testid="cta-broker">
+                    <Button className="h-11 w-full rounded-full">
+                      Comparez 3 devis RC Pro gratuits
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </a>
+                )}
                 {!embedded && (
                   <a
                     href={ctaSignupWithUtm}

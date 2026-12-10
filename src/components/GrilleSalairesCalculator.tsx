@@ -7,6 +7,7 @@ import { StickyResultBar } from './StickyResultBar';
 import { GatedReveal } from './GatedReveal';
 import { ToolCta } from './ToolCta';
 import { useEmailGate } from '@/lib/email-gate-context';
+import { useEmbedded, useEmbedMode } from '@/lib/embed-context';
 import {
   REGIONS,
   getRegion,
@@ -61,11 +62,18 @@ const METIERS_PAR_CAT: Record<CategorieKey, { slug: string; label: string }[]> =
 export function GrilleSalairesCalculator({ regionKey }: { regionKey?: string }) {
   const { unlocked } = useEmailGate();
   const uid = useId();
+  const siteEmbed = useEmbedMode() === 'site';
   const [, setLocation] = useLocation();
   const [categorie, setCategorie] = useState<CategorieKey>('ouvriers');
   const [ligneIndex, setLigneIndex] = useState(0);
+  // En embed, la région reste en état local : changer l'URL sortirait de l'iframe.
+  const embedded = useEmbedded();
+  const [embedRegionKey, setEmbedRegionKey] = useState(regionKey);
 
-  const region = useMemo(() => getRegion(regionKey), [regionKey]);
+  const region = useMemo(
+    () => getRegion(embedded ? embedRegionKey : regionKey),
+    [embedded, embedRegionKey, regionKey],
+  );
   const grille = categorieGrille(region, categorie);
 
   const changeCategorie = (key: CategorieKey) => {
@@ -143,7 +151,9 @@ export function GrilleSalairesCalculator({ regionKey }: { regionKey?: string }) 
                   <select
                     id={`${uid}-region`}
                     value={region.key}
-                    onChange={(e) => setLocation(`${BASE_PATH}/${e.target.value}`)}
+                    onChange={(e) =>
+                      embedded ? setEmbedRegionKey(e.target.value) : setLocation(`${BASE_PATH}/${e.target.value}`)
+                    }
                     className="flex h-10 w-full rounded-md border border-gray-500 bg-white px-3 py-2 text-base text-gray-900 sm:text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
                   >
                     {REGIONS.map((r) => (
@@ -267,39 +277,41 @@ export function GrilleSalairesCalculator({ regionKey }: { regionKey?: string }) 
           </Card>
         )}
 
-        <div className="rounded-lg border border-gray-100 bg-white px-4 py-4 text-sm">
-          <p className="mb-2 font-semibold text-gray-900">Grille des salaires BTP par région</p>
-          <div className="flex flex-wrap gap-x-3 gap-y-1.5">
-            {REGIONS.map((r) => (
-              <Link
-                key={r.key}
-                href={`${BASE_PATH}/${r.key}`}
-                className={`text-sm ${r.key === region.key ? 'font-semibold text-brand-600' : 'text-gray-600 hover:text-brand-600 hover:underline'}`}
-              >
-                {r.label}
-              </Link>
-            ))}
-          </div>
-          <p className="mt-3 border-t border-gray-100 pt-3 text-xs text-gray-600">
-            <span className="font-medium text-gray-900">
-              Salaires des métiers {CATEGORIES.find((c) => c.key === categorie)!.label.toLowerCase()} :
-            </span>{' '}
-            {METIERS_PAR_CAT[categorie].map((m, i) => (
-              <span key={m.slug}>
-                {i > 0 && ' · '}
-                <Link href={`/salaire-${m.slug}`} className="text-brand-600 underline">
-                  salaire {m.label}
+        {!siteEmbed && (
+          <div className="rounded-lg border border-gray-100 bg-white px-4 py-4 text-sm">
+            <p className="mb-2 font-semibold text-gray-900">Grille des salaires BTP par région</p>
+            <div className="flex flex-wrap gap-x-3 gap-y-1.5">
+              {REGIONS.map((r) => (
+                <Link
+                  key={r.key}
+                  href={`${BASE_PATH}/${r.key}`}
+                  className={`text-sm ${r.key === region.key ? 'font-semibold text-brand-600' : 'text-gray-600 hover:text-brand-600 hover:underline'}`}
+                >
+                  {r.label}
                 </Link>
-              </span>
-            ))}
-          </p>
-          <p className="mt-2 text-xs text-gray-500">
-            Voir aussi :{' '}
-            <Link href="/salaires-metiers-btp" className="text-brand-600 underline">tous les métiers</Link>{' · '}
-            <Link href="/calculateur-cout-salarie-btp" className="text-brand-600 underline">coût salarié employeur</Link>{' · '}
-            <Link href="/calculateur-taux-horaire-btp" className="text-brand-600 underline">taux horaire</Link>
-          </p>
-        </div>
+              ))}
+            </div>
+            <p className="mt-3 border-t border-gray-100 pt-3 text-xs text-gray-600">
+              <span className="font-medium text-gray-900">
+                Salaires des métiers {CATEGORIES.find((c) => c.key === categorie)!.label.toLowerCase()} :
+              </span>{' '}
+              {METIERS_PAR_CAT[categorie].map((m, i) => (
+                <span key={m.slug}>
+                  {i > 0 && ' · '}
+                  <Link href={`/salaire-${m.slug}`} className="text-brand-600 underline">
+                    salaire {m.label}
+                  </Link>
+                </span>
+              ))}
+            </p>
+            <p className="mt-2 text-xs text-gray-500">
+              Voir aussi :{' '}
+              <Link href="/salaires-metiers-btp" className="text-brand-600 underline">tous les métiers</Link>{' · '}
+              <Link href="/calculateur-cout-salarie-btp" className="text-brand-600 underline">coût salarié employeur</Link>{' · '}
+              <Link href="/calculateur-taux-horaire-btp" className="text-brand-600 underline">taux horaire</Link>
+            </p>
+          </div>
+        )}
       </div>
 
       <div className="lg:col-span-2">

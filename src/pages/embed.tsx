@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, type ComponentType } from 'react';
 import { useParams } from 'wouter';
 import { EmbedProvider } from '@/lib/embed-context';
 import { postToParent } from '@/lib/embed-result';
+import { isWidgetSearch, WIDGET_ORIGIN } from '@/lib/widget';
 
 /**
  * Embed shell — renders a single calculator, bare (no nav / hero / footer /
@@ -16,7 +17,7 @@ import { postToParent } from '@/lib/embed-result';
 const lazyCalc = (loader: () => Promise<Record<string, unknown>>, name: string) =>
   lazy(() => loader().then((m) => ({ default: m[name] as ComponentType })));
 
-const EMBEDS: Record<string, ComponentType> = {
+export const EMBEDS: Record<string, ComponentType> = {
   // Pricing & marge
   'calculateur-taux-horaire-btp': lazyCalc(() => import('@/components/HourlyRateCalculator'), 'HourlyRateCalculator'),
   'calculateur-prix-chantier-btp': lazyCalc(() => import('@/components/QuotePriceCalculator'), 'QuotePriceCalculator'),
@@ -107,9 +108,11 @@ export default function Embed() {
 
   useReportHeight(slug);
   useNoIndex();
+  // Site tiers (code « Intégrer ce calculateur ») : lu une fois, la page n'est jamais prérendue avec ?site=1.
+  const site = typeof window !== 'undefined' && isWidgetSearch(window.location.search);
 
   return (
-    <EmbedProvider slug={slug}>
+    <EmbedProvider slug={slug} mode={site ? 'site' : 'app'}>
       <div className="bg-transparent p-4">
         {Calculator ? (
           <Suspense
@@ -123,6 +126,18 @@ export default function Embed() {
           </Suspense>
         ) : (
           <p className="p-6 text-center text-sm text-gray-500">Outil introuvable : « {slug} ».</p>
+        )}
+        {site && Calculator && (
+          <p className="mt-3 text-center text-xs text-gray-500">
+            <a
+              href={`${WIDGET_ORIGIN}/${slug}?utm_source=widget&utm_medium=integration`}
+              target="_blank"
+              rel="noopener"
+              className="underline decoration-gray-300 underline-offset-2 hover:text-brand-600"
+            >
+              Calculateur gratuit fourni par Batup
+            </a>
+          </p>
         )}
       </div>
     </EmbedProvider>

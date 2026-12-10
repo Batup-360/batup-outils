@@ -11,8 +11,12 @@
   Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
 
 # Les calculateurs /embed/* sont intégrés en iframe dans l'app Batup (app.batup.fr,
-# app-dev.batup.fr) : pas de X-Frame-Options, frame-ancestors limité aux domaines Batup.
+# app-dev.batup.fr) ET sur des sites tiers via le code « Intégrer ce calculateur »
+# (/embed/<slug>?site=1, voir src/lib/widget.ts) : pas de X-Frame-Options, frame-ancestors
+# ouvert. Sans risque : ces pages n'ont ni connexion ni action sensible, et les messages
+# vers la page parente (résultat, hauteur) ne partent que vers les domaines Batup
+# (src/lib/embed-result.ts, parentTargetOrigins).
 /embed/*
   ! X-Frame-Options
   ! Content-Security-Policy-Report-Only
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-ancestors 'self' https://batup.fr https://*.batup.fr http://localhost:*; base-uri 'self'; form-action 'self'; object-src 'none'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-ancestors *; base-uri 'self'; form-action 'self'; object-src 'none'
