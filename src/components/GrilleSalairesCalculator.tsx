@@ -7,7 +7,7 @@ import { StickyResultBar } from './StickyResultBar';
 import { GatedReveal } from './GatedReveal';
 import { ToolCta } from './ToolCta';
 import { useEmailGate } from '@/lib/email-gate-context';
-import { useEmbedMode } from '@/lib/embed-context';
+import { useEmbedded, useEmbedMode } from '@/lib/embed-context';
 import {
   REGIONS,
   getRegion,
@@ -66,8 +66,14 @@ export function GrilleSalairesCalculator({ regionKey }: { regionKey?: string }) 
   const [, setLocation] = useLocation();
   const [categorie, setCategorie] = useState<CategorieKey>('ouvriers');
   const [ligneIndex, setLigneIndex] = useState(0);
+  // En embed, la région reste en état local : changer l'URL sortirait de l'iframe.
+  const embedded = useEmbedded();
+  const [embedRegionKey, setEmbedRegionKey] = useState(regionKey);
 
-  const region = useMemo(() => getRegion(regionKey), [regionKey]);
+  const region = useMemo(
+    () => getRegion(embedded ? embedRegionKey : regionKey),
+    [embedded, embedRegionKey, regionKey],
+  );
   const grille = categorieGrille(region, categorie);
 
   const changeCategorie = (key: CategorieKey) => {
@@ -145,7 +151,9 @@ export function GrilleSalairesCalculator({ regionKey }: { regionKey?: string }) 
                   <select
                     id={`${uid}-region`}
                     value={region.key}
-                    onChange={(e) => setLocation(`${BASE_PATH}/${e.target.value}`)}
+                    onChange={(e) =>
+                      embedded ? setEmbedRegionKey(e.target.value) : setLocation(`${BASE_PATH}/${e.target.value}`)
+                    }
                     className="flex h-10 w-full rounded-md border border-gray-500 bg-white px-3 py-2 text-base text-gray-900 sm:text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
                   >
                     {REGIONS.map((r) => (
