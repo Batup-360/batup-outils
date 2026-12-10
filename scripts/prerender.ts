@@ -29,6 +29,7 @@ import {
   type SeoRoute,
 } from '../src/seo-manifest';
 import { HOME_DESCRIPTION, HOME_TITLE } from '../src/lib/tool-catalog';
+import { buildLlmsTxt } from '../src/lib/llms-txt';
 import { REGIONS, CADRES_NATIONAL, minimumApplicable, getRegion, type Region, type CategorieGrille } from '../src/lib/grille-salaires-btp';
 import { grilleSalairesCopy } from '../src/content/grille-salaires-copy';
 import { grilleSalairesFAQ } from '../src/content/grille-salaires-faq';
@@ -587,11 +588,14 @@ function main(): void {
     '\n</urlset>\n';
   fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap, 'utf8');
 
+  // llms.txt généré depuis le catalogue (src/lib/tool-catalog.ts) : le nombre d'outils reste synchronisé.
+  fs.writeFileSync(path.join(DIST, 'llms.txt'), buildLlmsTxt(), 'utf8');
+
   // Le manifest Vite ne sert qu'au build : on ne le publie pas.
   fs.rmSync(path.join(DIST, '.vite'), { recursive: true, force: true });
 
   console.log(
-    `[prerender] wrote ${count} static pages (${SEO_ROUTES.length} tools + 1 home) + ${regionCount} programmatic pages (régions + métiers) + 404.html + sitemap.xml (${sitemapUrls.length} URLs)`
+    `[prerender] wrote ${count} static pages (${SEO_ROUTES.length} tools + 1 home) + ${regionCount} programmatic pages (régions + métiers) + 404.html + llms.txt + sitemap.xml (${sitemapUrls.length} URLs)`
   );
 }
 
