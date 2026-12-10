@@ -11,6 +11,9 @@ import { HUB_TOOL_PATHS, TOOL_CATEGORIES, TOOL_COUNT } from './tool-catalog';
 
 const SITE = 'https://outils.batup.fr';
 
+/** Catégorie qui porte le hub des salaires par métier (HUB_TOOL_PATHS). */
+const HUB_CATEGORY_LABEL = 'Paie & RH';
+
 const un = (s: string) => s.replace(/\s+/g, ' ').trim();
 
 function entryOf(path: string): { name: string; description: string } {
@@ -32,9 +35,9 @@ export function buildLlmsTxt(): string {
     '',
   ];
 
-  const categories = TOOL_CATEGORIES.map((c, i) => ({
+  const categories = TOOL_CATEGORIES.map((c) => ({
     label: c.label,
-    paths: i === TOOL_CATEGORIES.length - 1 ? [...c.paths, ...HUB_TOOL_PATHS] : c.paths,
+    paths: c.label === HUB_CATEGORY_LABEL ? [...c.paths, ...HUB_TOOL_PATHS] : c.paths,
   }));
 
   for (const { label, paths } of categories) {
@@ -51,7 +54,7 @@ export function buildLlmsTxt(): string {
     '',
     '- [Batup, logiciel de gestion BTP](https://www.batup.fr): devis, factures, suivi de chantier, planning et rentabilité pour les artisans et PME du bâtiment',
     '- [Tarifs Batup](https://www.batup.fr/tarifs-logiciel-btp): essai gratuit 14 jours sans carte bancaire, formules Indépendant, Équipe et Entreprise',
-    '- [llms.txt de Batup](https://batup.fr/llms.txt): description complète du logiciel pour les assistants IA',
+    '- [llms.txt de Batup](https://www.batup.fr/llms.txt): description complète du logiciel pour les assistants IA',
     '',
   );
 
