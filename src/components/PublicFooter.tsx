@@ -177,7 +177,7 @@ export function PublicFooter({ signupHref }: { signupHref?: string } = {}) {
               <div className="col-span-2 lg:col-span-3">
                 <a href={MARKETING_BASE} className="mb-5 inline-flex items-center gap-2">
                   <img
-                    src="/assets/logo-batup-marketing.webp" width={116} height={72}
+                    src="/assets/logo-batup-sombre.svg" width={280} height={100}
                     alt="BatUp"
                     className="h-9 w-auto"
                   />
