@@ -105,6 +105,7 @@ interface Tool {
 // Mots-clés cachés par outil (vocabulaire métier, abréviations, sigles) pour
 // améliorer le rappel de la recherche sans alourdir les descriptions visibles.
 const KEYWORDS: Record<string, string> = {
+  '/calculateur-cout-logiciel-devis-btp': 'prix logiciel devis facture bâtiment abonnement tarif par utilisateur équipe comparatif obat batappli extrabat costructor tolteck',
   '/calculateur-taux-horaire-btp': 'tjm taux journalier deboursé débours déboursé sec coût horaire facturé prix de revient heure main d\'oeuvre',
   '/calculateur-prix-chantier-btp': 'devis chiffrage estimation prix de vente ht déboursé budget chantier',
   '/calculateur-marge-nette-coefficient-btp': 'coefficient marge brute k coeff multiplicateur taux de marge markup',
@@ -178,6 +179,15 @@ const TOOLS: Tool[] = [
     type: 'Calculateur',
     theme: 'Pricing & marge',
     popularity: 8,
+  },
+  {
+    href: '/calculateur-cout-logiciel-devis-btp',
+    icon: <Users className="h-6 w-6" />,
+    title: 'Coût d’un logiciel de devis BTP',
+    description: 'De 1 à 30 personnes : combien coûte votre logiciel de devis par mois et par an ? Tarifs publics, sources datées.',
+    type: 'Comparateur',
+    theme: 'Pricing & marge',
+    popularity: 6,
   },
   {
     href: '/calculateur-revision-prix-index-bt',
