@@ -13,6 +13,7 @@ import {
   Coins,
   Euro,
   FileCheck2,
+  FileSearch,
   FileText,
   Footprints,
   Gauge,
@@ -106,6 +107,7 @@ interface Tool {
 // Mots-clés cachés par outil (vocabulaire métier, abréviations, sigles) pour
 // améliorer le rappel de la recherche sans alourdir les descriptions visibles.
 const KEYWORDS: Record<string, string> = {
+  '/annuaire-facturation-electronique': 'annuaire facture électronique e-facture siren client inscrit plateforme agréée pdp ppf réforme 2026 2027 adresse de facturation',
   '/calculateur-cout-logiciel-devis-btp': 'prix logiciel devis facture bâtiment abonnement tarif par utilisateur équipe comparatif obat batappli extrabat costructor tolteck',
   '/calculateur-taux-horaire-btp': 'tjm taux journalier deboursé débours déboursé sec coût horaire facturé prix de revient heure main d\'oeuvre',
   '/calculateur-prix-chantier-btp': 'devis chiffrage estimation prix de vente ht déboursé budget chantier',
@@ -235,6 +237,15 @@ const TOOLS: Tool[] = [
     type: 'Calculateur',
     theme: 'Paie & RH',
     popularity: 5,
+  },
+  {
+    href: '/annuaire-facturation-electronique',
+    icon: <FileSearch className="h-6 w-6" />,
+    title: 'Annuaire facturation électronique',
+    description: 'Votre client est-il inscrit ? Vérifiez par SIREN ou par nom et voyez ses adresses de facturation actives.',
+    type: 'Vérificateur',
+    theme: 'Fiscal & légal',
+    popularity: 8,
   },
   {
     href: '/calculateur-tva-autoliquidation-btp',

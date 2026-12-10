@@ -42,6 +42,7 @@ What already exists — check here before building to avoid duplicates. Slug = U
 | [`calculateur-charges-sociales-artisan-btp`](https://outils.batup.fr/calculateur-charges-sociales-artisan-btp) | B | Cotisations selon statut (micro / EURL…), option ACRE |
 | [`comparateur-statut-juridique-artisan-btp`](https://outils.batup.fr/comparateur-statut-juridique-artisan-btp) | B | Compare micro-entreprise / EI / EURL / SASU pour un artisan |
 | [`verificateur-mentions-obligatoires-facture-devis-btp`](https://outils.batup.fr/verificateur-mentions-obligatoires-facture-devis-btp) | B | Checklist conformité facture + devis BTP |
+| [`annuaire-facturation-electronique`](https://outils.batup.fr/annuaire-facturation-electronique) | B | Client inscrit dans l'annuaire de la facturation électronique ? Recherche par SIREN ou nom. Appels navigateur (Super PDP + Recherche d'entreprises), une consultation par action, pas d'usage en masse |
 
 ### Trésorerie & marchés
 | slug | eng | what it does |
