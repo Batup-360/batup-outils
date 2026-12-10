@@ -9,7 +9,7 @@ import { StickyResultBar } from './StickyResultBar';
 import { GatedReveal } from './GatedReveal';
 import { ToolCta } from './ToolCta';
 import { useEmailGate } from '@/lib/email-gate-context';
-import { useEmbedPrefill } from '@/lib/embed-context';
+import { useEmbedMode, useEmbedPrefill } from '@/lib/embed-context';
 
 const TOOL_SLUG = 'calculateur-prix-chantier-btp';
 const TOOL_LABEL = 'Calculateur prix chantier BTP';
@@ -48,6 +48,7 @@ function fmtEuro(n: number, decimals = 0): string {
 export function QuotePriceCalculator() {
   const search = useSearch();
   const prefill = useEmbedPrefill();
+  const siteEmbed = useEmbedMode() === 'site';
   const [inputs, setInputs] = useState<Inputs>(() => {
     const taux = prefill.num('taux', { min: 1, max: 500 });
     const marge = prefill.num('marge', { min: 0, max: 99 });
@@ -121,7 +122,7 @@ export function QuotePriceCalculator() {
             <Field
               label="Taux horaire facturé"
               hint={
-                inputs.tauxHoraire > 0 ? undefined : (
+                inputs.tauxHoraire > 0 || siteEmbed ? undefined : (
                   <>
                     Je ne connais pas mon taux —{' '}
                     <Link
