@@ -73,16 +73,17 @@ const LEGAL: FooterSection = {
   ],
 };
 
-const PRODUIT: FooterSection = {
+// signupHref : celui de la page (outil) pour garder sa source ; sinon source par défaut.
+const produit = (signupHref?: string): FooterSection => ({
   title: 'Produit',
   links: [
     { label: 'Tarifs', href: `${W}/tarifs-logiciel-btp` },
     { label: 'Demander une démo', href: `${W}/demander-une-demo` },
     { label: "Centre d'aide", href: `${W}/centre-aide` },
-    { label: "S'inscrire", href: signupUrl('footer') },
+    { label: "S'inscrire", href: signupUrl('footer', signupHref) },
     { label: 'Se connecter', href: `${APP_BASE}/login` },
   ],
-};
+});
 
 const ENTREPRISE: FooterSection = {
   title: 'Entreprise',
@@ -148,7 +149,7 @@ function FooterColumn({ section, className = '' }: { section: FooterSection; cla
 
 const SIGNUP_GRADIENT = 'linear-gradient(135deg, #BFC6F4, #7076F1, #5368EE)';
 
-export function PublicFooter() {
+export function PublicFooter({ signupHref }: { signupHref?: string } = {}) {
   return (
     <footer className="bg-white py-8 lg:py-10">
       <div className="px-4 sm:px-6 lg:px-8">
@@ -264,7 +265,7 @@ export function PublicFooter() {
                 <FooterColumn section={LEGAL} className="mt-8" />
               </div>
               <div className="lg:col-span-2">
-                <FooterColumn section={PRODUIT} />
+                <FooterColumn section={produit(signupHref)} />
                 <FooterColumn section={ENTREPRISE} className="mt-8" />
               </div>
               <FooterColumn section={OUTILS_POPULAIRES} className="lg:col-span-2" />

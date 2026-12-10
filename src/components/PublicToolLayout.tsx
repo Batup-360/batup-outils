@@ -124,7 +124,7 @@ export function PublicToolLayout({
           signupHref={signupHref}
         />
       </main>
-      <PublicFooter />
+      <PublicFooter signupHref={signupHref} />
     </div>
   );
 }
