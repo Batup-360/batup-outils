@@ -546,7 +546,7 @@ export function PublicNav({
       >
         <div className="flex h-12 items-center justify-between lg:h-14">
           <a href={MARKETING_BASE} className="flex shrink-0 items-center gap-2">
-            <img src="/assets/logo-batup-marketing.webp" width={116} height={72} alt="BatUp" className="h-9 w-auto" />
+            <img src="/assets/logo-batup-sombre.svg" width={280} height={100} alt="BatUp" className="h-9 w-auto" />
           </a>
 
           <div className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-7">
@@ -827,7 +827,7 @@ export function PublicNav({
             style={{ backgroundColor: '#151515' }}
           >
             <a href={MARKETING_BASE} onClick={closeMobile}>
-              <img src="/assets/logo-batup-marketing.webp" width={116} height={72} alt="BatUp" className="h-8 w-auto" />
+              <img src="/assets/logo-batup-sombre.svg" width={280} height={100} alt="BatUp" className="h-8 w-auto" />
             </a>
             <button
               ref={menuCloseRef}
