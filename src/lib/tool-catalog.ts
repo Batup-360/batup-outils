@@ -44,6 +44,7 @@ export const TOOL_CATEGORIES: { label: string; paths: string[] }[] = [
       '/calculateur-charges-sociales-artisan-btp',
       '/comparateur-statut-juridique-artisan-btp',
       '/verificateur-mentions-obligatoires-facture-devis-btp',
+      '/annuaire-facturation-electronique',
     ],
   },
   {

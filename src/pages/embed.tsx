@@ -33,6 +33,7 @@ const EMBEDS: Record<string, ComponentType> = {
   'calculateur-charges-sociales-artisan-btp': lazyCalc(() => import('@/components/ChargesSocialesCalculator'), 'ChargesSocialesCalculator'),
   'comparateur-statut-juridique-artisan-btp': lazyCalc(() => import('@/components/StatutJuridiqueComparator'), 'StatutJuridiqueComparator'),
   'verificateur-mentions-obligatoires-facture-devis-btp': lazyCalc(() => import('@/components/MentionsObligatoiresChecker'), 'MentionsObligatoiresChecker'),
+  'annuaire-facturation-electronique': lazyCalc(() => import('@/components/AnnuaireFacturationSearch'), 'AnnuaireFacturationSearch'),
   // Cash, marchés & assurances
   'calculateur-situation-travaux': lazyCalc(() => import('@/components/SituationTravauxCalculator'), 'SituationTravauxCalculator'),
   'calculateur-dgd-decompte-general-definitif': lazyCalc(() => import('@/components/DGDCalculator'), 'DGDCalculator'),
