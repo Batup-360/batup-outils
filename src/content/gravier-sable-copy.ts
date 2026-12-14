@@ -1,6 +1,6 @@
 export const gravierSableCopy = {
   seo: {
-    title: 'Convertisseur m³ en tonnes : gravier, tout-venant | Batup',
+    title: 'Calcul gravier et sable : m³ en tonnes | Batup',
     description:
       "Convertisseur m³ en tonnes pour gravier, sable, mélange à béton ou tout-venant : surface, épaisseur et densité du matériau. Gratuit et sans inscription.",
     canonicalPath: '/calculateur-gravier-sable',

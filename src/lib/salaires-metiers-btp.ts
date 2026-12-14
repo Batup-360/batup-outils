@@ -308,7 +308,7 @@ export function metierSeoTitle(m: MetierSalaire): string {
 
 /** Meta description d'une page salaire (140-160 caractères), métier en tête. */
 export function metierSeoDescription(m: MetierSalaire): string {
-  const base = `Salaire ${m.label.toLowerCase()} 2026 : net débutant, brut estimé et minimum conventionnel du bâtiment, avec ce qui fait varier la paie. Outil gratuit.`;
+  const base = `Salaire ${m.label.toLowerCase()} 2026 : net débutant, brut estimé et niveau conventionnel du bâtiment, avec ce qui fait varier la paie. Outil gratuit.`;
   return base.length < 140 ? `${base} Sans inscription.` : base;
 }
 

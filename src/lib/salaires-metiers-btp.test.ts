@@ -10,4 +10,14 @@ describe('SEO des pages salaire par métier', () => {
     expect(description.length).toBeGreaterThanOrEqual(140);
     expect(description.length).toBeLessThanOrEqual(160);
   });
+
+  it('titles uniques', () => {
+    expect(new Set(METIERS.map(metierSeoTitle)).size).toBe(METIERS.length);
+  });
+
+  it('métier trop long : title court sans la partie après les deux-points', () => {
+    const long = METIERS.find((m) => `Salaire ${m.label.toLowerCase()} 2026 : net et brut | Batup`.length > 60);
+    expect(long).toBeDefined();
+    expect(metierSeoTitle(long!)).toBe(`Salaire ${long!.label.toLowerCase()} 2026 | Batup`);
+  });
 });
