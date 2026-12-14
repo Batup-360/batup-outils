@@ -1,8 +1,8 @@
 export const volumeCopy = {
   seo: {
-    title: "Calculateur de volume en m³ gratuit | Batup",
+    title: "Calcul m3 : calculateur de volume en m³ | Batup",
     description:
-      "Calculez un volume en m³ et en litres : béton, terrassement, cuve. Formes pavé et cylindre. Calculateur gratuit.",
+      "Calcul m3 en ligne : volume en m³ et en litres d'un pavé ou d'un cylindre (béton, terrassement, cuve). Saisissez les dimensions, résultat immédiat. Gratuit.",
     canonicalPath: '/calculateur-volume',
   },
   webApplication: {
