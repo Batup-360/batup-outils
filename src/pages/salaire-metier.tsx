@@ -3,7 +3,7 @@ import { PublicToolLayout } from '@/components/PublicToolLayout';
 import { SalaireMetierCalculator } from '@/components/SalaireMetierCalculator';
 import { salairesMetiersCopy } from '@/content/salaires-metiers-copy';
 import { salairesMetiersFAQ } from '@/content/salaires-metiers-faq';
-import { getMetier, metierAtomicFaq } from '@/lib/salaires-metiers-btp';
+import { getMetier, metierAtomicFaq, metierSeoDescription, metierSeoTitle } from '@/lib/salaires-metiers-btp';
 import { APP_BASE, siteOrigin } from '@/lib/urls';
 
 const HUB_PATH = '/salaires-metiers-btp';
@@ -19,10 +19,10 @@ export default function SalaireMetier({ slug: slugProp }: { slug?: string }) {
   const canonicalUrl = `${base}/salaire-${slug ?? ''}`;
 
   const title = metier
-    ? `Salaire ${lbl} 2026 : combien gagne ${art} ${lbl} ? | Batup`
+    ? metierSeoTitle(metier)
     : 'Salaire métier BTP | Batup';
   const description = metier
-    ? `Combien gagne ${art} ${lbl} dans le BTP en 2026 ? Salaire net de début de carrière, brut estimé et niveau conventionnel du bâtiment. Gratuit.`
+    ? metierSeoDescription(metier)
     : salairesMetiersCopy.hub.seoDescription;
   const h1 = metier ? `Salaire ${lbl} en 2026` : 'Salaire métier BTP';
   const lede = metier

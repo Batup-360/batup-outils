@@ -34,7 +34,7 @@ import { REGIONS, CADRES_NATIONAL, minimumApplicable, getRegion, type Region, ty
 import { grilleSalairesCopy } from '../src/content/grille-salaires-copy';
 import { grilleSalairesFAQ } from '../src/content/grille-salaires-faq';
 
-import { METIERS, METIER_SOURCE, metierAtomicFaq } from '../src/lib/salaires-metiers-btp';
+import { METIERS, METIER_SOURCE, metierAtomicFaq, metierSeoDescription, metierSeoTitle } from '../src/lib/salaires-metiers-btp';
 import { salairesMetiersCopy } from '../src/content/salaires-metiers-copy';
 import { salairesMetiersFAQ } from '../src/content/salaires-metiers-faq';
 
@@ -56,8 +56,8 @@ const METIER_ROUTES: SeoRoute[] = [
     const lbl = m.label.toLowerCase();
     return {
       path: `/salaire-${m.slug}`,
-      title: `Salaire ${lbl} 2026 : combien gagne ${m.article} ${lbl} ? | Batup`,
-      description: `Combien gagne ${m.article} ${lbl} dans le BTP en 2026 ? Salaire net de début de carrière, brut estimé et niveau conventionnel du bâtiment. Gratuit.`,
+      title: metierSeoTitle(m),
+      description: metierSeoDescription(m),
       webApplicationName: `Salaire ${lbl} 2026`,
       webApplicationDescription: `Salaire ${m.article} ${lbl} dans le bâtiment en 2026.`,
       breadcrumbName: `Salaire ${m.label}`,
