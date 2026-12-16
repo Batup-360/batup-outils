@@ -19,6 +19,7 @@ export const EMBED_SLUGS: readonly string[] = [
   'calculateur-charges-sociales-artisan-btp',
   'comparateur-statut-juridique-artisan-btp',
   'verificateur-mentions-obligatoires-facture-devis-btp',
+  'annuaire-facturation-electronique',
   'calculateur-situation-travaux',
   'calculateur-dgd-decompte-general-definitif',
   'calculateur-retenue-de-garantie',

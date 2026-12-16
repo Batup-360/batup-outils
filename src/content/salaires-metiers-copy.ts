@@ -1,6 +1,6 @@
 export const salairesMetiersCopy = {
   hub: {
-    seoTitle: 'Salaires par métier du BTP 2026 : combien gagne-t-on ? | Batup',
+    seoTitle: 'Salaires par métier du BTP 2026 | Batup',
     seoDescription:
       'Salaires 2026 par métier du bâtiment : maçon, grutier, couvreur, menuisier, charpentier, carreleur, peintre, électricien, soudeur. Net, brut et minimum conventionnel.',
     canonicalPath: '/salaires-metiers-btp',

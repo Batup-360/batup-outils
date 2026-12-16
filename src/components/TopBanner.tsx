@@ -7,12 +7,14 @@ import { MARKETING_BASE } from '@/lib/urls';
  *
  * Messages :
  * 1. Sans engagement · Essai gratuit 14 jours · Sans carte bancaire
- * 2. Facture électronique obligatoire au 1er septembre 2026 -> /facturation-electronique-btp
+ * 2. Facture électronique : émission obligatoire TPE/PME au 1er septembre 2027,
+ *    avec compte à rebours (J-n) -> /facturation-electronique-btp
  */
 
 interface Message {
   text: string;
   highlight?: string;
+  countdown?: boolean;
   cta?: { label: string; href: string };
   tone: 'green' | 'neutral' | 'violet';
 }
@@ -24,14 +26,22 @@ const MESSAGES: Message[] = [
     tone: 'neutral',
   },
   {
-    text: 'Facture électronique : réception obligatoire depuis le',
-    highlight: '1er septembre 2026',
+    text: 'Facture électronique : émission obligatoire pour les TPE et PME le',
+    highlight: '1er septembre 2027',
+    countdown: true,
     cta: { label: 'Être prêt avec BatUp', href: `${MARKETING_BASE}/facturation-electronique-btp` },
     tone: 'violet',
   },
 ];
 
 const INTERVAL_MS = 5000;
+
+// Émission obligatoire pour les TPE/PME (calendrier de la réforme, loi de finances 2024).
+const EMISSION_DATE = new Date('2027-09-01T00:00:00+02:00');
+
+function daysUntilEmission(): number {
+  return Math.ceil((EMISSION_DATE.getTime() - Date.now()) / 86_400_000);
+}
 
 const toneColors = {
   green: '#10B981',
@@ -43,6 +53,12 @@ export function TopBanner() {
   const [current, setCurrent] = useState(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const paused = useRef(false);
+  // Calculé après le montage : la page est pré-rendue, le nombre de jours doit être celui du jour de visite.
+  const [daysLeft, setDaysLeft] = useState<number | null>(null);
+
+  useEffect(() => {
+    setDaysLeft(daysUntilEmission());
+  }, []);
 
   useEffect(() => {
     if (
@@ -128,6 +144,14 @@ export function TopBanner() {
                 }}
               >
                 {msg.highlight}
+              </span>
+            )}
+            {msg.countdown && daysLeft !== null && daysLeft > 0 && (
+              <span
+                className="rounded-full px-2 py-0.5 text-[10px] font-extrabold sm:text-[11px]"
+                style={{ background: 'rgba(83,104,238,0.12)', color: toneColors.violet }}
+              >
+                J-{daysLeft}
               </span>
             )}
             {msg.cta && (

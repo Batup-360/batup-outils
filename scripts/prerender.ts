@@ -28,11 +28,13 @@ import {
   TOOL_CATEGORIES,
   type SeoRoute,
 } from '../src/seo-manifest';
+import { HOME_DESCRIPTION, HOME_TITLE } from '../src/lib/tool-catalog';
+import { buildLlmsTxt } from '../src/lib/llms-txt';
 import { REGIONS, CADRES_NATIONAL, minimumApplicable, getRegion, type Region, type CategorieGrille } from '../src/lib/grille-salaires-btp';
 import { grilleSalairesCopy } from '../src/content/grille-salaires-copy';
 import { grilleSalairesFAQ } from '../src/content/grille-salaires-faq';
 
-import { METIERS, METIER_SOURCE, metierAtomicFaq } from '../src/lib/salaires-metiers-btp';
+import { METIERS, METIER_SOURCE, metierAtomicFaq, metierSeoDescription, metierSeoTitle } from '../src/lib/salaires-metiers-btp';
 import { salairesMetiersCopy } from '../src/content/salaires-metiers-copy';
 import { salairesMetiersFAQ } from '../src/content/salaires-metiers-faq';
 
@@ -54,8 +56,8 @@ const METIER_ROUTES: SeoRoute[] = [
     const lbl = m.label.toLowerCase();
     return {
       path: `/salaire-${m.slug}`,
-      title: `Salaire ${lbl} 2026 : combien gagne ${m.article} ${lbl} ? | Batup`,
-      description: `Combien gagne ${m.article} ${lbl} dans le BTP en 2026 ? Salaire net de début de carrière, brut estimé et niveau conventionnel du bâtiment. Gratuit.`,
+      title: metierSeoTitle(m),
+      description: metierSeoDescription(m),
       webApplicationName: `Salaire ${lbl} 2026`,
       webApplicationDescription: `Salaire ${m.article} ${lbl} dans le bâtiment en 2026.`,
       breadcrumbName: `Salaire ${m.label}`,
@@ -181,9 +183,8 @@ const OG_IMAGE = SITE + '/assets/logo-batup-marketing.png';
 
 // Home page SEO — mirrors the <SEOHead> values in src/pages/home.tsx.
 const HOME = {
-  title: 'Outils BTP gratuits 2026 : 42 calculateurs | Batup',
-  description:
-    "42 calculateurs gratuits pour artisans et PME du BTP : devis, taux horaire, marge, TVA, béton, métré, paie, charges, salaires, décennale. Sans inscription.",
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
   h1: 'Outils BTP gratuits',
   lede: "Pricing, paie, fiscalité, trésorerie, assurances, métré : tous les calculs critiques d'une entreprise BTP, un outil dédié pour chacun. Sans inscription, sans installation.",
 };
@@ -587,11 +588,14 @@ function main(): void {
     '\n</urlset>\n';
   fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap, 'utf8');
 
+  // llms.txt généré depuis le catalogue (src/lib/tool-catalog.ts) : le nombre d'outils reste synchronisé.
+  fs.writeFileSync(path.join(DIST, 'llms.txt'), buildLlmsTxt(), 'utf8');
+
   // Le manifest Vite ne sert qu'au build : on ne le publie pas.
   fs.rmSync(path.join(DIST, '.vite'), { recursive: true, force: true });
 
   console.log(
-    `[prerender] wrote ${count} static pages (${SEO_ROUTES.length} tools + 1 home) + ${regionCount} programmatic pages (régions + métiers) + 404.html + sitemap.xml (${sitemapUrls.length} URLs)`
+    `[prerender] wrote ${count} static pages (${SEO_ROUTES.length} tools + 1 home) + ${regionCount} programmatic pages (régions + métiers) + 404.html + llms.txt + sitemap.xml (${sitemapUrls.length} URLs)`
   );
 }
 

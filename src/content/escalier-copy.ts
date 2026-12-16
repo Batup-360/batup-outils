@@ -1,8 +1,8 @@
 export const escalierCopy = {
   seo: {
-    title: "Calculateur d'escalier (loi de Blondel) | Batup",
+    title: "Calculateur loi de Blondel : marches et giron | Batup",
     description:
-      "Calculez votre escalier : nombre de marches, hauteur, giron et reculement (loi de Blondel). Calculateur gratuit.",
+      "Calculateur loi de Blondel : nombre de marches, hauteur de marche, giron et reculement de votre escalier. Résultat immédiat, outil gratuit et sans inscription.",
     canonicalPath: '/calculateur-escalier',
   },
   webApplication: {

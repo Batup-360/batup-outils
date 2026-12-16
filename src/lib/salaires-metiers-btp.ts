@@ -297,6 +297,21 @@ export function getMetier(slug: string | undefined): MetierSalaire | undefined {
   return METIERS.find((m) => m.slug === slug);
 }
 
+/** Title SEO d'une page salaire : « Salaire <métier> 2026 » en tête, ≤ 60 caractères
+ *  suffixe « | Batup » compris, sans répéter le métier. Si le métier est trop long,
+ *  la partie après les deux-points est supprimée. */
+export function metierSeoTitle(m: MetierSalaire): string {
+  const lbl = m.label.toLowerCase();
+  const complet = `Salaire ${lbl} 2026 : net et brut | Batup`;
+  return complet.length <= 60 ? complet : `Salaire ${lbl} 2026 | Batup`;
+}
+
+/** Meta description d'une page salaire (140-160 caractères), métier en tête. */
+export function metierSeoDescription(m: MetierSalaire): string {
+  const base = `Salaire ${m.label.toLowerCase()} 2026 : net débutant, brut estimé et niveau conventionnel du bâtiment, avec ce qui fait varier la paie. Outil gratuit.`;
+  return base.length < 140 ? `${base} Sans inscription.` : base;
+}
+
 /** FAQ unique par métier (chiffres) — dé-duplique les pages + nourrit le schema
  *  FAQPage et les moteurs de réponse IA avec une « selection seed » propre. */
 export function metierAtomicFaq(m: MetierSalaire): { question: string; answer: string } {

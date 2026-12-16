@@ -13,6 +13,7 @@ import {
   Coins,
   Euro,
   FileCheck2,
+  FileSearch,
   FileText,
   Footprints,
   Gauge,
@@ -48,6 +49,7 @@ import { TopBanner } from '@/components/TopBanner';
 import { PublicFooter } from '@/components/PublicFooter';
 import { SEOHead } from '@/lib/seo-head';
 import { siteOrigin } from '@/lib/urls';
+import { HOME_DESCRIPTION, HOME_TITLE } from '@/lib/tool-catalog';
 import { METIERS } from '@/lib/salaires-metiers-btp';
 import { REGIONS } from '@/lib/grille-salaires-btp';
 
@@ -105,6 +107,7 @@ interface Tool {
 // Mots-clés cachés par outil (vocabulaire métier, abréviations, sigles) pour
 // améliorer le rappel de la recherche sans alourdir les descriptions visibles.
 const KEYWORDS: Record<string, string> = {
+  '/annuaire-facturation-electronique': 'annuaire facture électronique e-facture siren client inscrit plateforme agréée pdp ppf réforme 2026 2027 adresse de facturation',
   '/calculateur-cout-logiciel-devis-btp': 'prix logiciel devis facture bâtiment abonnement tarif par utilisateur équipe comparatif obat batappli extrabat costructor tolteck',
   '/calculateur-taux-horaire-btp': 'tjm taux journalier deboursé débours déboursé sec coût horaire facturé prix de revient heure main d\'oeuvre',
   '/calculateur-prix-chantier-btp': 'devis chiffrage estimation prix de vente ht déboursé budget chantier',
@@ -234,6 +237,15 @@ const TOOLS: Tool[] = [
     type: 'Calculateur',
     theme: 'Paie & RH',
     popularity: 5,
+  },
+  {
+    href: '/annuaire-facturation-electronique',
+    icon: <FileSearch className="h-6 w-6" />,
+    title: 'Annuaire facturation électronique',
+    description: 'Votre client est-il inscrit ? Vérifiez par SIREN ou par nom et voyez ses adresses de facturation actives.',
+    type: 'Vérificateur',
+    theme: 'Fiscal & légal',
+    popularity: 8,
   },
   {
     href: '/calculateur-tva-autoliquidation-btp',
@@ -562,7 +574,7 @@ const TOOLS: Tool[] = [
 ];
 
 // Fiches salaires (métiers + régions) : cherchables mais hors grille par défaut
-// (n'apparaissent que sur une recherche, pour ne pas noyer les 42 outils).
+// (n'apparaissent que sur une recherche, pour ne pas noyer la grille des outils).
 const FICHES: Tool[] = [
   ...METIERS.map((m): Tool => ({
     href: `/salaire-${m.slug}`,
@@ -639,8 +651,8 @@ export default function Home() {
   return (
     <div className="flex min-h-screen flex-col" style={{ backgroundColor: '#f5f5ff' }}>
       <SEOHead
-        title="Outils BTP gratuits 2026 : 42 calculateurs | Batup"
-        description="42 calculateurs gratuits pour artisans et PME du BTP : devis, taux horaire, marge, TVA, béton, métré, paie, charges, salaires, décennale. Sans inscription."
+        title={HOME_TITLE}
+        description={HOME_DESCRIPTION}
         canonicalUrl={`${base}/`}
       />
       <TopBanner />
