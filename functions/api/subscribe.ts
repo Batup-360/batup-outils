@@ -150,6 +150,7 @@ const TOOL_ASTUCE: Record<string, AstuceKey> = {
   'calculateur-prix-chantier-btp': 'pricing',
   'calculateur-marge-nette-coefficient-btp': 'pricing',
   'calculateur-cout-logiciel-devis-btp': 'pricing',
+  'calculateur-cout-logiciel-equipe-btp': 'pricing',
   'annuaire-facturation-electronique': 'fiscal',
   'calculateur-charges-sociales-artisan-btp': 'pricing',
   'comparateur-statut-juridique-artisan-btp': 'pricing',

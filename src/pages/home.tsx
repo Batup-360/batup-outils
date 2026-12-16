@@ -108,6 +108,7 @@ interface Tool {
 // améliorer le rappel de la recherche sans alourdir les descriptions visibles.
 const KEYWORDS: Record<string, string> = {
   '/annuaire-facturation-electronique': 'annuaire facture électronique e-facture siren client inscrit plateforme agréée pdp ppf réforme 2026 2027 adresse de facturation',
+  '/calculateur-cout-logiciel-equipe-btp': 'prix logiciel gestion équipe abonnement coût mensuel annuel par utilisateur forfait bureau terrain pointage signature',
   '/calculateur-cout-logiciel-devis-btp': 'prix logiciel devis facture bâtiment abonnement tarif par utilisateur équipe comparatif obat batappli extrabat costructor tolteck',
   '/calculateur-taux-horaire-btp': 'tjm taux journalier deboursé débours déboursé sec coût horaire facturé prix de revient heure main d\'oeuvre',
   '/calculateur-prix-chantier-btp': 'devis chiffrage estimation prix de vente ht déboursé budget chantier',
@@ -189,6 +190,15 @@ const TOOLS: Tool[] = [
     title: 'Coût d’un logiciel de devis BTP',
     description: 'De 1 à 30 personnes : combien coûte votre logiciel de devis par mois et par an ? Tarifs publics, sources datées.',
     type: 'Comparateur',
+    theme: 'Pricing & marge',
+    popularity: 6,
+  },
+  {
+    href: '/calculateur-cout-logiciel-equipe-btp',
+    icon: <Users className="h-6 w-6" />,
+    title: 'Coût de votre logiciel pour l’équipe',
+    description: 'Ce que vous payez aujourd’hui pour votre équipe, par mois et par an, comparé à l’offre Équipe Batup.',
+    type: 'Calculateur',
     theme: 'Pricing & marge',
     popularity: 6,
   },
