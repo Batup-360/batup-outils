@@ -299,6 +299,13 @@ function blogHtml(routePath: string): string {
 const WWW_FOOTER_HTML =
   '<footer><p>Outils proposés par <a href="https://www.batup.fr/">Batup, logiciel de gestion pour artisans, TPE et PME du bâtiment</a>. <a href="https://www.batup.fr/blog">Blog Batup</a>.</p></footer>';
 
+/**
+ * Pages en série (régions, métiers) : hors de l'index Google tant que leurs textes se ressemblent trop.
+ * Google seulement (balise `googlebot`) : les autres moteurs continuent de les indexer. Elles restent
+ * dans le sitemap pour que Google les relise et voie la balise. À retirer une fois les pages enrichies.
+ */
+const NOINDEX_GOOGLE = '    <meta name="googlebot" content="noindex, follow">';
+
 function headMeta(opts: {
   title: string;
   description: string;
@@ -506,6 +513,7 @@ function main(): void {
     let html = setTitle(template, route.title);
     html = injectHead(html, headMeta({ title: route.title, description: route.description, url }));
     html = injectHead(html, routeJsonLd(route, url));
+    html = injectHead(html, NOINDEX_GOOGLE);
     html = injectRoot(
       html,
       routeBodyContent(route) + grilleTablesHtml(REGIONS[i]) + regionLinksHtml() + WWW_FOOTER_HTML
@@ -520,6 +528,7 @@ function main(): void {
     let html = setTitle(template, route.title);
     html = injectHead(html, headMeta({ title: route.title, description: route.description, url }));
     html = injectHead(html, routeJsonLd(route, url));
+    if (route.path !== salairesMetiersCopy.hub.canonicalPath) html = injectHead(html, NOINDEX_GOOGLE);
     const metierBody =
       route.path === salairesMetiersCopy.hub.canonicalPath
         ? routeBodyContent(route) + metierLinksHtml()
