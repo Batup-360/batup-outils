@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Mail, X } from 'lucide-react';
 import { useEmailGate } from '@/lib/email-gate-context';
 import { Button, Input, Label } from './ui';
+import { codeCreateur } from '@/lib/createur';
 
 const EMAIL_RX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -74,6 +75,7 @@ export function EmailGate() {
           tool: pending.toolSlug,
           toolLabel: pending.toolLabel,
           result: pending.resultPreview ?? null,
+          createur: codeCreateur(),
         }),
       });
       if (!res.ok) {
