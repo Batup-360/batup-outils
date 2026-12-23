@@ -34,6 +34,7 @@ interface IncomingPayload {
   tool?: unknown;
   toolLabel?: unknown;
   result?: unknown;
+  createur?: unknown;
 }
 
 const EMAIL_RX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -92,6 +93,7 @@ interface EmailParams {
   toolLabel: string;
   toolSlug: string;
   result: string | null;
+  createur: string | null;
 }
 
 // Astuce/pitch produit adaptée à la famille de l'outil : un calculateur de
@@ -209,11 +211,12 @@ function astuceFor(toolSlug: string): Astuce {
   return DEFAULT_ASTUCE;
 }
 
-function buildEmailHtml({ prenom, toolLabel, toolSlug, result }: EmailParams): string {
+function buildEmailHtml({ prenom, toolLabel, toolSlug, result, createur }: EmailParams): string {
   const safePrenom = escapeHtml(prenom);
   const safeTool = escapeHtml(toolLabel);
   const toolUrl = `${ORIGIN}/${toolSlug}`;
-  const signupUrl = `${APP_BASE}/signup?source=${encodeURIComponent(toolSlug)}`;
+  const signupUrl =
+    `${APP_BASE}/signup?source=${encodeURIComponent(toolSlug)}` + (createur ? `&amp;createur=${createur}` : '');
   const astuce = astuceFor(toolSlug);
 
   const resultBlock = result
@@ -328,6 +331,9 @@ export const onRequestPost: PagesHandler<Env> = async ({ request, env }) => {
   const tool = asString(payload.tool) ?? 'unknown';
   const toolLabel = asString(payload.toolLabel) ?? tool;
   const result = asString(payload.result);
+  // Code créateur de la visite : seulement dans le lien d'inscription de l'e-mail, pas chez Brevo.
+  const codeCreateur = asString(payload.createur);
+  const createur = codeCreateur && /^[A-Z0-9]{6,10}$/.test(codeCreateur) ? codeCreateur : null;
 
   if (!email || !EMAIL_RX.test(email)) return badRequest('Invalid email');
   if (!prenom || prenom.length < 2) return badRequest('Invalid prenom');
@@ -368,7 +374,7 @@ export const onRequestPost: PagesHandler<Env> = async ({ request, env }) => {
   }
 
   try {
-    await sendResultEmail(env, { email, name: prenom }, { prenom, toolLabel, toolSlug: tool, result });
+    await sendResultEmail(env, { email, name: prenom }, { prenom, toolLabel, toolSlug: tool, result, createur });
   } catch (err) {
     console.error('Result email send failed', err);
   }

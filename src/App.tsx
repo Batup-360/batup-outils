@@ -5,6 +5,7 @@ import { EmailGate } from '@/components/EmailGate';
 import { disableAnalytics, initAnalytics, trackPageView } from '@/lib/analytics';
 import { EVENEMENT_CONSENTEMENT, type ChoixConsentement } from '@/lib/consent';
 import { CookieConsent } from '@/components/CookieConsent';
+import { CreatorCodeBar } from '@/components/CreatorCodeBar';
 import { METIERS } from '@/lib/salaires-metiers-btp';
 import { htmlPrerendu } from '@/lib/page-prerendue';
 import { conversionNewPage } from '@/lib/conversion-events';
@@ -170,6 +171,7 @@ export default function App() {
       <AnalyticsTracker />
       <RouteChangeFocus />
       <CookieConsent />
+      <CreatorCodeBar />
       <Suspense fallback={<LoadingFallback />}>
         <Switch>
         <Route path="/" component={Home} />
