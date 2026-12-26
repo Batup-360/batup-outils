@@ -9,8 +9,33 @@ import { parsePrefillParam, type PrefillBounds } from './embed-prefill';
  */
 const EmbedContext = createContext<string | null>(null);
 
-export function EmbedProvider({ slug, children }: { slug: string; children: ReactNode }) {
-  return <EmbedContext.Provider value={slug}>{children}</EmbedContext.Provider>;
+/**
+ * Qui intègre l'outil : `'app'` = l'app Batup (bouton « Utiliser dans le devis »),
+ * `'site'` = un site tiers via le code « Intégrer ce calculateur » (`?site=1`) :
+ * ni bouton vers le devis, ni CTA d'inscription, seulement une mention de crédit.
+ */
+export type EmbedMode = 'app' | 'site';
+const EmbedModeContext = createContext<EmbedMode>('app');
+
+export function EmbedProvider({
+  slug,
+  mode = 'app',
+  children,
+}: {
+  slug: string;
+  mode?: EmbedMode;
+  children: ReactNode;
+}) {
+  return (
+    <EmbedContext.Provider value={slug}>
+      <EmbedModeContext.Provider value={mode}>{children}</EmbedModeContext.Provider>
+    </EmbedContext.Provider>
+  );
+}
+
+/** Mode d'intégration (n'a de sens qu'en embed). */
+export function useEmbedMode(): EmbedMode {
+  return useContext(EmbedModeContext);
 }
 
 /** Slug de l'outil embarqué, ou `null` hors mode embed. */

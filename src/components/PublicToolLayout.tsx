@@ -8,6 +8,16 @@ import { MethodologySection } from './MethodologySection';
 import { FAQAccordion, type FAQItem } from './FAQAccordion';
 import { RelatedTools } from './RelatedTools';
 import { SignupCTABanner } from './SignupCTABanner';
+import { IntegrerCalculateur } from './IntegrerCalculateur';
+
+/** Slug de l'outil d'après son URL canonique (« https://outils.batup.fr/calculateur-x » → « calculateur-x »). */
+function slugDepuisUrl(url: string): string {
+  try {
+    return new URL(url).pathname.replace(/^\/+|\/+$/g, '');
+  } catch {
+    return '';
+  }
+}
 
 interface MethodologyBlock {
   heading: string;
@@ -117,6 +127,7 @@ export function PublicToolLayout({
 
         <MethodologySection {...methodology} />
         <FAQAccordion items={faqItems} />
+        <IntegrerCalculateur slug={slugDepuisUrl(seo.canonicalUrl)} titre={heroH1} />
         <RelatedTools />
         <SignupCTABanner
           title={ctaBannerTitle}

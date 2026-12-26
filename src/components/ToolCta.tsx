@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Button } from './ui';
-import { useEmbedSlug } from '@/lib/embed-context';
+import { useEmbedMode, useEmbedSlug } from '@/lib/embed-context';
 import { emitEmbedResult, validEmbedLines, type EmbedResultPayload } from '@/lib/embed-result';
 import { useSignupHref } from '@/lib/utm';
 
@@ -31,8 +31,11 @@ export function ToolCta({
   embedResult?: EmbedResultPayload;
 }) {
   const embedSlug = useEmbedSlug();
+  const embedMode = useEmbedMode();
   const signupHref = useSignupHref(href);
   if (embedSlug !== null) {
+    // Site tiers : rien ici, la mention de crédit est sous le calculateur (shell /embed).
+    if (embedMode === 'site') return null;
     if (!embedResult || validEmbedLines(embedResult.lines).length === 0) return null;
     return (
       <div className={className}>
