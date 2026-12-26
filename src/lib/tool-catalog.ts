@@ -22,6 +22,7 @@ export const TOOL_CATEGORIES: { label: string; paths: string[] }[] = [
       '/calculateur-marge-nette-coefficient-btp',
       '/calculateur-revision-prix-index-bt',
       '/calculateur-cout-logiciel-devis-btp',
+      '/calculateur-cout-logiciel-equipe-btp',
     ],
   },
   {

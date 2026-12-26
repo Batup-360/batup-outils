@@ -51,6 +51,8 @@ import { penalitesRetardCopy } from '@/content/penalites-retard-copy';
 import { penalitesRetardFAQ } from '@/content/penalites-retard-faq';
 import { coutLogicielCopy } from '@/content/cout-logiciel-copy';
 import { coutLogicielFAQ } from '@/content/cout-logiciel-faq';
+import { coutLogicielEquipeCopy } from '@/content/cout-logiciel-equipe-copy';
+import { coutLogicielEquipeFAQ } from '@/content/cout-logiciel-equipe-faq';
 import { annuaireFacturationCopy } from '@/content/annuaire-facturation-copy';
 import { annuaireFacturationFAQ } from '@/content/annuaire-facturation-faq';
 import { decennaleCopy } from '@/content/decennale-copy';
@@ -167,6 +169,7 @@ export const SEO_ROUTES: SeoRoute[] = [
   toRoute(prixChantierCopy, prixChantierFAQ, 'Calculateur de prix de chantier BTP'),
   toRoute(margeNetteCopy, margeNetteFAQ, 'Calculateur de marge nette et coefficient BTP'),
   toRoute(coutLogicielCopy, coutLogicielFAQ, 'Coût d’un logiciel de devis BTP'),
+  toRoute(coutLogicielEquipeCopy, coutLogicielEquipeFAQ, 'Coût d’un logiciel pour l’équipe BTP'),
   toRoute(
     revisionPrixIndexBTCopy,
     revisionPrixIndexBTFAQ,
@@ -252,6 +255,11 @@ export const RELATED_TOOLS: Record<string, string[]> = {
     '/verificateur-mentions-obligatoires-facture-devis-btp',
     '/calculateur-penalites-de-retard',
     '/calculateur-tva-autoliquidation-btp',
+  ],
+  '/calculateur-cout-logiciel-equipe-btp': [
+    '/calculateur-cout-logiciel-devis-btp',
+    '/calculateur-cout-salarie-btp',
+    '/calculateur-taux-horaire-btp',
   ],
   '/calculateur-cout-logiciel-devis-btp': [
     '/calculateur-taux-horaire-btp',
@@ -539,6 +547,9 @@ export const BLOG_LINKS: Record<string, BlogLink[]> = {
     { href: `${WWW}/facturation-electronique-btp`, label: 'Facturation électronique dans le BTP : se préparer avec Batup' },
   ],
   '/calculateur-cout-logiciel-devis-btp': [
+    { href: `${WWW}/tarifs-logiciel-btp`, label: 'Tarifs Batup : le détail des formules' },
+  ],
+  '/calculateur-cout-logiciel-equipe-btp': [
     { href: `${WWW}/tarifs-logiciel-btp`, label: 'Tarifs Batup : le détail des formules' },
   ],
   '/calculateur-penalites-de-retard': [
